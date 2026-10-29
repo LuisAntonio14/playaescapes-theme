@@ -1,0 +1,54 @@
+/*
+Theme Name: PlayaEscapes
+Description: Tema de PlayaEscapes. La funcionalidad vive en el plugin PlayaEscapes Core.
+Version: 0.2.0
+Text Domain: playaescapes-theme
+*/
+
+/* Valores de diseño tomados del Figma de Marketing (página Blog). */
+:root {
+	/* Colores */
+	--pe-azul-boton: #004387;      /* Botón Reservar */
+	--pe-azul-texto: #003873;      /* Menú, teléfono, "BLOG DE VIAJES" y fondo del pie */
+	--pe-titulo: #222f3f;          /* Títulos grandes */
+	--pe-texto: #1b1e21;           /* Texto normal */
+	--pe-fondo: #f4f6f8;           /* Fondo de la página */
+	--pe-blanco: #ffffff;
+	--pe-azul-claro: #92c1fd;      /* Categorías y títulos de columna del pie */
+	--pe-verde-whatsapp: #25d366;
+	--pe-borde: #a9b6c7;           /* Líneas del pie de página */
+	--pe-header-fondo: rgba(255, 255, 255, 0.92);
+	--pe-header-borde: rgba(169, 182, 199, 0.5);
+
+	/* Tipografía */
+	--pe-fuente: "Lato", Arial, sans-serif;        /* Casi todo el sitio */
+	--pe-fuente-texto: "Inter", Arial, sans-serif; /* Resúmenes, fechas y WhatsApp */
+
+	/* Medidas */
+	--pe-ancho-contenido: 1280px;
+	--pe-alto-header: 80px;
+	--pe-radio-boton: 30px;
+	--pe-radio-tarjeta: 10px;
+
+	/* Espaciados */
+	--pe-esp-xxs: 4px;
+	--pe-esp-xs: 8px;
+	--pe-esp-s: 16px;
+	--pe-esp-m: 24px;
+	--pe-esp-l: 32px;
+	--pe-esp-xl: 48px;
+}
+
+body {
+	margin: 0;
+	background: var(--pe-fondo);
+	color: var(--pe-texto);
+	font-family: var(--pe-fuente);
+	line-height: 1.5;
+}
+
+.pe-contenedor {
+	max-width: var(--pe-ancho-contenido);
+	margin: 0 auto;
+	padding: 48px 16px;
+}
