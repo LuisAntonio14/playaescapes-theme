@@ -1,7 +1,7 @@
 /*
 Theme Name: PlayaEscapes
 Description: Tema de PlayaEscapes. La funcionalidad vive en el plugin PlayaEscapes Core.
-Version: 0.3.0
+Version: 0.4.0
 Text Domain: playaescapes-theme
 */
 
@@ -173,5 +173,98 @@ body {
 @media (max-width: 782px) {
 	.admin-bar .pe-header {
 		top: 46px;
+	}
+}
+
+/* ===== Pie de página ===== */
+.pe-pie {
+	background: var(--pe-azul-texto);
+	border-top: 1px solid var(--pe-borde);
+	color: var(--pe-blanco);
+	font-family: var(--pe-fuente);
+}
+
+.pe-pie__contenido {
+	max-width: var(--pe-ancho-contenido);
+	margin: 0 auto;
+	padding: 60px 20px;
+	display: flex;
+	flex-direction: column;
+	gap: 40px;
+}
+
+.pe-pie__columnas {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 40px;
+}
+
+.pe-pie__logo {
+	display: block;
+	width: 180px;
+	height: auto;
+	opacity: 0.9;
+	filter: brightness(0) invert(1); /* Provisional: vuelve blanco el logo a color */
+}
+
+.pe-pie__descripcion {
+	max-width: 401px;
+	margin: 20px 0 0;
+	font-size: 16px;
+	line-height: 26px;
+}
+
+.pe-pie__titulo {
+	margin: 0 0 20px;
+	color: var(--pe-azul-claro);
+	font-size: 14px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 1.98px;
+	line-height: 18.15px;
+}
+
+.pe-pie__lista {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.pe-pie__lista a {
+	color: var(--pe-blanco);
+	font-size: 16px;
+	line-height: 20px;
+	text-decoration: none;
+}
+
+.pe-pie__lista a:hover {
+	text-decoration: underline;
+}
+
+.pe-pie__linea {
+	margin: 0;
+	border: 0;
+	border-top: 1px solid var(--pe-borde);
+}
+
+.pe-pie__inferior {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 16px;
+	font-size: 14px;
+	line-height: 16px;
+}
+
+.pe-pie__inferior p {
+	margin: 0;
+}
+
+@media (max-width: 782px) {
+	.pe-pie__columnas {
+		grid-template-columns: 1fr;
 	}
 }
