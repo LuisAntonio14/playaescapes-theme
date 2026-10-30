@@ -1,7 +1,7 @@
 /*
 Theme Name: PlayaEscapes
 Description: Tema de PlayaEscapes. La funcionalidad vive en el plugin PlayaEscapes Core.
-Version: 0.2.0
+Version: 0.3.0
 Text Domain: playaescapes-theme
 */
 
@@ -51,4 +51,127 @@ body {
 	max-width: var(--pe-ancho-contenido);
 	margin: 0 auto;
 	padding: 48px 16px;
+}
+
+/* ===== Encabezado ===== */
+.pe-header {
+	position: sticky;
+	top: 0;
+	z-index: 100;
+	height: var(--pe-alto-header);
+	background: var(--pe-header-fondo);
+	border-bottom: 1px solid var(--pe-header-borde);
+	-webkit-backdrop-filter: blur(10px);
+	backdrop-filter: blur(10px);
+}
+
+/* Si hay sesión iniciada, WordPress muestra su barra negra arriba. */
+.admin-bar .pe-header {
+	top: 32px;
+}
+
+.pe-header__contenido {
+	height: 100%;
+	padding: 0 40px;
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
+	align-items: center;
+	gap: 30px;
+}
+
+.pe-header__logo img {
+	display: block;
+	width: 180px;
+	height: 30px;
+}
+
+.pe-menu {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	gap: 30px;
+}
+
+.pe-menu a {
+	color: var(--pe-azul-texto);
+	font-family: var(--pe-fuente);
+	font-size: 18px;
+	font-weight: 700; /* El diseño pide 600; Lato solo existe en 400 y 700. */
+	letter-spacing: 0.33px;
+	line-height: 20px;
+	text-decoration: none;
+}
+
+.pe-menu a:hover,
+.pe-menu .current-menu-item > a {
+	text-decoration: underline;
+	text-underline-offset: 6px;
+}
+
+.pe-header__acciones {
+	justify-self: end;
+	display: flex;
+	align-items: center;
+	gap: 30px;
+}
+
+.pe-header__telefono {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	color: var(--pe-azul-texto);
+	font-family: var(--pe-fuente);
+	font-size: 18px;
+	font-weight: 700;
+	letter-spacing: 0.06px;
+	text-decoration: none;
+}
+
+.pe-header__telefono svg {
+	width: 22px;
+	height: 22px;
+	fill: currentColor;
+}
+
+/* ===== Botón principal (Reservar) ===== */
+.pe-boton {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	height: 50px;
+	padding: 10px 25px;
+	box-sizing: border-box;
+	border-radius: var(--pe-radio-boton);
+	background: var(--pe-azul-boton);
+	color: var(--pe-blanco);
+	font-family: var(--pe-fuente);
+	font-size: 18px;
+	font-weight: 700;
+	letter-spacing: 0.33px;
+	line-height: 20px;
+	text-decoration: none;
+}
+
+.pe-boton:hover {
+	filter: brightness(1.15);
+}
+
+/* ===== Pantallas medianas y celular (provisional, a revisar con Marketing) ===== */
+@media (max-width: 960px) {
+	.pe-header__contenido {
+		grid-template-columns: 1fr auto;
+		padding: 0 16px;
+	}
+
+	.pe-header__menu,
+	.pe-header__telefono span {
+		display: none;
+	}
+}
+
+@media (max-width: 782px) {
+	.admin-bar .pe-header {
+		top: 46px;
+	}
 }

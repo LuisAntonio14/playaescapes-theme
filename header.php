@@ -1,0 +1,52 @@
+<?php
+/**
+ * Encabezado del sitio: logo, menú principal, teléfono y botón Reservar.
+ * El teléfono y la dirección del formulario vienen del plugin PlayaEscapes Core.
+ */
+?><!doctype html>
+<html <?php language_attributes(); ?>>
+<head>
+	<meta charset="<?php bloginfo( 'charset' ); ?>">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<?php wp_head(); ?>
+</head>
+<body <?php body_class(); ?>>
+<?php wp_body_open(); ?>
+
+<header class="pe-header">
+	<div class="pe-header__contenido">
+
+		<a class="pe-header__logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="Playa Escapes, ir al inicio">
+			<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/img/logo-playaescapes.svg' ); ?>" alt="Playa Escapes" width="180" height="30">
+		</a>
+
+		<nav class="pe-header__menu" aria-label="Menú principal">
+			<?php
+			wp_nav_menu( array(
+				'theme_location' => 'principal',
+				'container'      => false,
+				'menu_class'     => 'pe-menu',
+				'depth'          => 1,
+				'fallback_cb'    => false,
+			) );
+			?>
+		</nav>
+
+		<div class="pe-header__acciones">
+			<?php
+			$pe_tel_texto  = function_exists( 'pe_telefono_texto' ) ? pe_telefono_texto() : '';
+			$pe_tel_enlace = function_exists( 'pe_telefono_enlace' ) ? pe_telefono_enlace() : '';
+			if ( '' !== $pe_tel_texto && '' !== $pe_tel_enlace ) :
+				?>
+				<a class="pe-header__telefono" href="<?php echo esc_url( $pe_tel_enlace ); ?>">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+					<span><?php echo esc_html( $pe_tel_texto ); ?></span>
+				</a>
+			<?php endif; ?>
+
+			<?php $pe_url_reservar = function_exists( 'pe_url_formulario' ) ? pe_url_formulario() : home_url( '/' ); ?>
+			<a class="pe-boton" href="<?php echo esc_url( $pe_url_reservar ); ?>">Reservar</a>
+		</div>
+
+	</div>
+</header>
