@@ -1,7 +1,7 @@
 /*
 Theme Name: PlayaEscapes
 Description: Tema de PlayaEscapes. La funcionalidad vive en el plugin PlayaEscapes Core.
-Version: 0.4.0
+Version: 0.5.0
 Text Domain: playaescapes-theme
 */
 
@@ -266,5 +266,192 @@ body {
 @media (max-width: 782px) {
 	.pe-pie__columnas {
 		grid-template-columns: 1fr;
+	}
+}
+
+/* ===== Página de Blog ===== */
+.pe-blog {
+	max-width: var(--pe-ancho-contenido);
+	margin: 0 auto;
+	padding: 120px 20px 100px;
+}
+
+.pe-blog__encabezado {
+	margin-bottom: 100px;
+}
+
+.pe-blog__eyebrow {
+	margin: 0 0 20px;
+	color: var(--pe-azul-texto);
+	font-size: 24px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 2px;
+	line-height: 1;
+}
+
+.pe-blog__titulo {
+	margin: 0;
+	color: var(--pe-titulo);
+	font-size: 48px;
+	font-weight: 700;
+	line-height: 57.6px;
+}
+
+.pe-blog__lista {
+	display: flex;
+	flex-direction: column;
+	gap: 40px;
+}
+
+/* Tarjeta de artículo: imagen de fondo con degradado oscuro y texto encima */
+.pe-tarjeta {
+	position: relative;
+	overflow: hidden;
+	display: flex;
+	align-items: flex-end;
+	aspect-ratio: 1280 / 828;
+	border-radius: var(--pe-radio-tarjeta);
+	background: var(--pe-azul-texto); /* Se ve si el artículo no tiene imagen destacada */
+}
+
+.pe-tarjeta__imagen {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.pe-tarjeta::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(0deg, rgba(0, 17, 34, 0.95) 0%, #001122 22%, rgba(0, 8, 17, 0.5) 66%, rgba(0, 0, 0, 0) 89%);
+}
+
+.pe-tarjeta__contenido {
+	position: relative;
+	z-index: 1;
+	width: 100%;
+	padding: 40px;
+	box-sizing: border-box;
+	color: var(--pe-blanco);
+}
+
+.pe-tarjeta__categoria {
+	margin: 0 0 20px;
+	color: var(--pe-azul-claro);
+	font-size: 16px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 1.25px;
+	line-height: 17.16px;
+}
+
+.pe-tarjeta__titulo {
+	margin: 0 0 10px;
+	font-size: 36px;
+	font-weight: 700;
+	line-height: 40px;
+}
+
+.pe-tarjeta__titulo a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.pe-tarjeta__titulo a:hover {
+	text-decoration: underline;
+}
+
+.pe-tarjeta__resumen {
+	max-width: 1200px;
+	margin: 0 0 10px;
+	font-family: var(--pe-fuente-texto);
+	font-size: 16px;
+	line-height: 24px;
+}
+
+.pe-tarjeta__fecha {
+	margin: 0;
+	font-family: var(--pe-fuente-texto);
+	font-size: 12px;
+	line-height: 18.48px;
+}
+
+.pe-tarjeta__boton {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	width: max-content;
+	height: 48px;
+	margin: 20px 0 0 auto;
+	padding: 0 25px;
+	box-sizing: border-box;
+	border: 1px solid var(--pe-blanco);
+	border-radius: var(--pe-radio-boton);
+	color: var(--pe-blanco);
+	font-size: 18px;
+	font-weight: 700;
+	letter-spacing: 0.33px;
+	text-decoration: none;
+}
+
+.pe-tarjeta__boton svg {
+	width: 29px;
+	height: 21px;
+}
+
+.pe-tarjeta__boton:hover {
+	background: rgba(255, 255, 255, 0.12);
+}
+
+/* Paginación del blog */
+.pe-blog .nav-links {
+	display: flex;
+	justify-content: center;
+	gap: 16px;
+	margin-top: 40px;
+}
+
+.pe-blog .nav-links a,
+.pe-blog .nav-links span {
+	color: var(--pe-azul-texto);
+	font-weight: 700;
+	text-decoration: none;
+}
+
+/* Pantallas medianas y celular (provisional, a revisar con Marketing) */
+@media (max-width: 782px) {
+	.pe-blog {
+		padding: 64px 16px;
+	}
+
+	.pe-blog__encabezado {
+		margin-bottom: 40px;
+	}
+
+	.pe-blog__eyebrow {
+		font-size: 16px;
+	}
+
+	.pe-blog__titulo {
+		font-size: 32px;
+		line-height: 40px;
+	}
+
+	.pe-tarjeta {
+		aspect-ratio: auto;
+		min-height: 480px;
+	}
+
+	.pe-tarjeta__contenido {
+		padding: 24px;
+	}
+
+	.pe-tarjeta__titulo {
+		font-size: 24px;
+		line-height: 30px;
 	}
 }
