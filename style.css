@@ -1,7 +1,7 @@
 /*
 Theme Name: PlayaEscapes
 Description: Tema de PlayaEscapes. La funcionalidad vive en el plugin PlayaEscapes Core.
-Version: 0.9.0
+Version: 0.10.0
 Text Domain: playaescapes-theme
 */
 
@@ -1005,3 +1005,152 @@ button.pe-boton {
 	}
 }
 
+/* ===== Artículo del blog (estructura del demo de Vercel) ===== */
+.pe-articulo__portada {
+	height: 520px;
+	background: var(--pe-azul-texto);
+}
+
+.pe-articulo__imagen {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.pe-articulo__cuerpo {
+	max-width: 800px;
+	margin: 0 auto;
+	padding: 64px 20px 100px;
+	box-sizing: border-box;
+}
+
+.pe-articulo__categorias {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	list-style: none;
+	margin: 0 0 16px;
+	padding: 0;
+	color: #214f86; /* Mismo azul de las etiquetas de Contacto */
+	font-family: var(--pe-fuente-texto);
+	font-size: 16px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 1.25px;
+}
+
+.pe-articulo__categorias li + li::before {
+	content: "·";
+	margin-right: 8px;
+}
+
+.pe-articulo__fecha {
+	margin: 16px 0 0;
+	color: var(--pe-texto);
+	font-family: var(--pe-fuente-texto);
+	font-size: 14px;
+}
+
+.pe-articulo__entrada {
+	margin: 24px 0 0;
+	color: var(--pe-texto);
+	font-size: 20px;
+	line-height: 30px;
+}
+
+/* "Tip" del artículo: se escribe con el bloque Cita (Quote). */
+.pe-pagina__contenido blockquote {
+	margin: 32px 0;
+	padding: 20px 24px;
+	border-left: 4px solid var(--pe-azul-boton);
+	border-radius: 4px;
+	background: var(--pe-blanco);
+}
+
+.pe-pagina__contenido blockquote p {
+	margin: 0;
+}
+
+.pe-pagina__contenido strong {
+	color: var(--pe-titulo);
+}
+
+/* Recuadro de conversión */
+.pe-articulo__cta {
+	margin-top: 56px;
+	padding: 40px;
+	border-radius: var(--pe-radio-tarjeta);
+	background: var(--pe-azul-texto);
+	color: var(--pe-blanco);
+}
+
+.pe-articulo__cta-previo {
+	margin: 0 0 8px;
+	color: var(--pe-azul-claro);
+	font-size: 16px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 1.25px;
+}
+
+.pe-articulo__cta-titulo {
+	margin: 0 0 8px;
+	font-size: 32px;
+	font-weight: 700;
+	line-height: 38px;
+}
+
+.pe-articulo__cta-texto {
+	margin: 0 0 24px;
+	font-size: 18px;
+	line-height: 26px;
+}
+
+.pe-articulo__cta-botones {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+}
+
+/* En el recuadro azul, el botón principal va en blanco para que resalte. */
+.pe-articulo__cta .pe-boton {
+	background: var(--pe-blanco);
+	color: var(--pe-azul-boton);
+}
+
+.pe-articulo__cta .pe-boton--whatsapp {
+	background: var(--pe-verde-whatsapp);
+	color: var(--pe-blanco);
+}
+
+.pe-articulo__volver {
+	display: inline-block;
+	margin-top: 32px;
+	color: var(--pe-azul-texto);
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.pe-articulo__volver:hover {
+	text-decoration: underline;
+}
+
+@media (max-width: 782px) {
+	.pe-articulo__portada {
+		height: 280px;
+	}
+
+	.pe-articulo__cuerpo {
+		padding: 40px 16px 64px;
+	}
+
+	.pe-articulo__cta {
+		padding: 24px;
+	}
+
+	.pe-articulo__cta-titulo {
+		font-size: 24px;
+		line-height: 30px;
+	}
+}
