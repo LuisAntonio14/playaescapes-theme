@@ -1,0 +1,104 @@
+<?php
+/**
+ * Template Name: Contacto
+ *
+ * Plantilla de la página de Contacto (diseño de Marketing).
+ * - Portada: imagen destacada de la página.
+ * - Columna izquierda: texto del editor de la página y datos de Ajustes > PlayaEscapes.
+ * - Columna derecha: formulario [pe_contacto] del plugin PlayaEscapes Core.
+ */
+
+get_header();
+
+$pe_dato = function ( $clave ) {
+	return function_exists( 'pe_ajuste' ) ? pe_ajuste( $clave ) : '';
+};
+
+$pe_correo     = $pe_dato( 'correo_contacto' );
+$pe_direccion  = $pe_dato( 'direccion' );
+$pe_facebook   = $pe_dato( 'facebook' );
+$pe_instagram  = $pe_dato( 'instagram' );
+$pe_tel_texto  = function_exists( 'pe_telefono_texto' ) ? pe_telefono_texto() : '';
+$pe_tel_enlace = function_exists( 'pe_telefono_enlace' ) ? pe_telefono_enlace() : '';
+$pe_paises     = function_exists( 'pe_telefonos_paises' ) ? pe_telefonos_paises() : array();
+?>
+
+<main class="pe-contacto">
+	<?php while ( have_posts() ) : the_post(); ?>
+
+		<section class="pe-portada"<?php if ( has_post_thumbnail() ) : ?> style="background-image: url('<?php echo esc_url( get_the_post_thumbnail_url( null, 'full' ) ); ?>');"<?php endif; ?>>
+			<div class="pe-portada__textos">
+				<h1 class="pe-portada__titulo">Estamos aquí para ti</h1>
+				<p class="pe-portada__subtitulo">Tu próxima experiencia comienza con nosotros.</p>
+			</div>
+		</section>
+
+		<div class="pe-contacto__contenido">
+
+			<section class="pe-contacto__info">
+				<h2 class="pe-contacto__titulo">¿Cómo podemos ayudarte?</h2>
+				<div class="pe-contacto__intro"><?php the_content(); ?></div>
+
+				<?php if ( $pe_correo ) : ?>
+					<div class="pe-dato">
+						<p class="pe-dato__etiqueta">Correo</p>
+						<p class="pe-dato__valor"><a href="mailto:<?php echo esc_attr( $pe_correo ); ?>"><?php echo esc_html( $pe_correo ); ?></a></p>
+					</div>
+				<?php endif; ?>
+
+				<?php if ( $pe_tel_texto || $pe_paises ) : ?>
+					<div class="pe-dato">
+						<p class="pe-dato__etiqueta">Teléfono</p>
+						<?php if ( $pe_tel_texto && $pe_tel_enlace ) : ?>
+							<p class="pe-dato__valor"><a href="<?php echo esc_url( $pe_tel_enlace ); ?>"><?php echo esc_html( $pe_tel_texto ); ?></a></p>
+						<?php endif; ?>
+
+						<?php // Teléfonos por país: no están en el diseño. POR CONFIRMAR si se muestran. ?>
+						<?php if ( $pe_paises ) : ?>
+							<ul class="pe-dato__paises">
+								<?php foreach ( $pe_paises as $pe_pais ) : ?>
+									<li>
+										<?php echo esc_html( $pe_pais['pais'] ); ?>:
+										<?php if ( $pe_pais['enlace'] ) : ?>
+											<a href="<?php echo esc_url( $pe_pais['enlace'] ); ?>"><?php echo esc_html( $pe_pais['numero'] ); ?></a>
+										<?php else : ?>
+											<?php echo esc_html( $pe_pais['numero'] ); ?>
+										<?php endif; ?>
+									</li>
+								<?php endforeach; ?>
+							</ul>
+						<?php endif; ?>
+					</div>
+				<?php endif; ?>
+
+				<?php if ( $pe_direccion ) : ?>
+					<div class="pe-dato">
+						<p class="pe-dato__etiqueta">Ubicación</p>
+						<p class="pe-dato__valor"><?php echo nl2br( esc_html( $pe_direccion ) ); ?></p>
+					</div>
+				<?php endif; ?>
+
+				<?php if ( $pe_facebook || $pe_instagram ) : ?>
+					<div class="pe-redes">
+						<?php if ( $pe_facebook ) : ?>
+							<a href="<?php echo esc_url( $pe_facebook ); ?>" target="_blank" rel="noopener">Facebook</a>
+						<?php endif; ?>
+						<?php if ( $pe_instagram ) : ?>
+							<a href="<?php echo esc_url( $pe_instagram ); ?>" target="_blank" rel="noopener">Instagram</a>
+						<?php endif; ?>
+					</div>
+				<?php endif; ?>
+			</section>
+
+			<section class="pe-contacto__formulario">
+				<h2 class="pe-contacto__titulo pe-contacto__titulo--form">Ponte en contacto con nosotros</h2>
+				<?php echo do_shortcode( '[pe_contacto]' ); ?>
+			</section>
+
+		</div>
+
+	<?php endwhile; ?>
+</main>
+
+<?php
+get_footer();

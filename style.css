@@ -1,7 +1,7 @@
 /*
 Theme Name: PlayaEscapes
 Description: Tema de PlayaEscapes. La funcionalidad vive en el plugin PlayaEscapes Core.
-Version: 0.5.0
+Version: 0.6.0
 Text Domain: playaescapes-theme
 */
 
@@ -453,5 +453,257 @@ body {
 	.pe-tarjeta__titulo {
 		font-size: 24px;
 		line-height: 30px;
+	}
+}
+
+/* ===== Utilidades ===== */
+
+/* Oculta un texto a la vista, pero lo deja disponible para lectores de pantalla. */
+.screen-reader-text {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* El botón principal también se usa como <button> en formularios. */
+button.pe-boton {
+	border: 0;
+	cursor: pointer;
+}
+
+/* ===== Página de Contacto ===== */
+.pe-portada {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 548px;
+	background: #d9d9d9 center / cover no-repeat; /* Gris si la página no tiene imagen destacada */
+	color: var(--pe-blanco);
+	text-align: center;
+}
+
+.pe-portada::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.33);
+}
+
+.pe-portada__textos {
+	position: relative;
+	padding: 0 16px;
+}
+
+.pe-portada__titulo {
+	margin: 0;
+	font-size: 64px;
+	font-weight: 900;
+	line-height: 75px;
+	text-shadow: 0 4px 4px rgba(0, 0, 0, 0.3);
+}
+
+.pe-portada__subtitulo {
+	margin: 20px 0 0;
+	font-size: 36px;
+	line-height: 36px;
+	text-shadow: 0 4px 4px rgba(0, 0, 0, 0.3);
+}
+
+.pe-contacto__contenido {
+	max-width: var(--pe-ancho-contenido);
+	margin: 0 auto;
+	padding: 120px 20px 140px;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 32px;
+}
+
+.pe-contacto__titulo {
+	margin: 0 0 32px;
+	color: var(--pe-azul-texto);
+	font-size: 32px;
+	font-weight: 700;
+	line-height: 36px;
+}
+
+.pe-contacto__titulo--form {
+	margin-bottom: 37px;
+}
+
+.pe-contacto__intro {
+	max-width: 584px;
+	margin-bottom: 48px;
+	color: var(--pe-texto);
+	font-size: 18px;
+	line-height: 26px;
+}
+
+.pe-contacto__intro p {
+	margin: 0;
+}
+
+.pe-dato {
+	margin-bottom: 48px;
+}
+
+.pe-dato__etiqueta {
+	margin: 0 0 12px;
+	color: #214f86; /* Figma: color/azure/33 */
+	font-family: var(--pe-fuente-texto);
+	font-size: 16px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 1.98px;
+	line-height: 18.15px;
+}
+
+.pe-dato__valor {
+	margin: 0;
+	color: var(--pe-texto);
+	font-size: 18px;
+	line-height: 26px;
+}
+
+.pe-dato__valor a,
+.pe-dato__paises a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.pe-dato__valor a:hover,
+.pe-dato__paises a:hover {
+	text-decoration: underline;
+}
+
+.pe-dato__paises {
+	list-style: none;
+	margin: 8px 0 0;
+	padding: 0;
+	color: var(--pe-texto);
+	font-size: 16px;
+	line-height: 24px;
+}
+
+.pe-redes {
+	display: flex;
+	gap: 18px;
+}
+
+.pe-redes a {
+	color: #005fc0; /* Color de los íconos en el diseño */
+	font-weight: 700;
+	text-decoration: none;
+}
+
+/* Formulario de consultas */
+.pe-contacto__campos {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+.pe-campo {
+	margin: 0;
+}
+
+.pe-campo input,
+.pe-campo textarea {
+	width: 100%;
+	box-sizing: border-box;
+	padding: 16px;
+	background: var(--pe-blanco);
+	border: 1px solid rgba(180, 182, 189, 0.76);
+	border-radius: 4px;
+	color: var(--pe-texto);
+	font-family: var(--pe-fuente);
+	font-size: 16px;
+	line-height: 26px;
+}
+
+.pe-campo textarea {
+	min-height: 220px;
+	resize: vertical;
+}
+
+.pe-campo input::placeholder,
+.pe-campo textarea::placeholder {
+	color: var(--pe-texto);
+	opacity: 1;
+}
+
+.pe-campo input:focus,
+.pe-campo textarea:focus {
+	outline: 2px solid var(--pe-azul-boton);
+	outline-offset: 0;
+}
+
+.pe-contacto__formulario .pe-boton {
+	margin-top: 20px;
+}
+
+.pe-leyenda-privacidad {
+	margin: 20px 0 0;
+	color: var(--pe-texto);
+	font-size: 14px;
+	line-height: 20px;
+}
+
+.pe-leyenda-privacidad a {
+	color: var(--pe-azul-boton);
+}
+
+.pe-mensaje-error,
+.pe-mensaje-exito {
+	margin-bottom: 20px;
+	padding: 16px;
+	border-radius: 4px;
+	font-size: 16px;
+	line-height: 24px;
+}
+
+.pe-mensaje-error {
+	background: #fdecea;
+	color: #8a1c13;
+}
+
+.pe-mensaje-exito {
+	background: #e7f6ec;
+	color: #145a2c;
+}
+
+.pe-mensaje-error p,
+.pe-mensaje-exito p {
+	margin: 0;
+}
+
+/* Contacto en pantallas medianas y celular (provisional, a revisar con Marketing) */
+@media (max-width: 960px) {
+	.pe-contacto__contenido {
+		grid-template-columns: 1fr;
+		gap: 64px;
+		padding: 64px 16px;
+	}
+}
+
+@media (max-width: 782px) {
+	.pe-portada {
+		height: 360px;
+	}
+
+	.pe-portada__titulo {
+		font-size: 40px;
+		line-height: 48px;
+	}
+
+	.pe-portada__subtitulo {
+		font-size: 22px;
+		line-height: 28px;
 	}
 }
