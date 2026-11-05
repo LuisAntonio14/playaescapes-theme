@@ -11,9 +11,10 @@ $pe_categoria_default = (int) get_option( 'default_category' );
 
 <main class="pe-blog">
 
+	<?php $pe_pagina_blog = (int) get_option( 'page_for_posts' ); ?>
 	<header class="pe-blog__encabezado">
-		<p class="pe-blog__eyebrow">Blog de viajes</p>
-		<h1 class="pe-blog__titulo">Guías e inspiración para Sandos Hotels</h1>
+		<p class="pe-blog__eyebrow"><?php echo esc_html( pe_tema_portada( 'etiqueta', 'Blog de viajes', $pe_pagina_blog ) ); ?></p>
+		<h1 class="pe-blog__titulo"><?php echo esc_html( pe_tema_portada( 'titulo', 'Guías e inspiración para Sandos Hotels', $pe_pagina_blog ) ); ?></h1>
 	</header>
 
 	<?php if ( have_posts() ) : ?>

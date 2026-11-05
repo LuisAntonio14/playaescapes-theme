@@ -37,3 +37,9 @@ function pe_tema_estilos() {
 	);
 }
 add_action( 'wp_enqueue_scripts', 'pe_tema_estilos' );
+
+// Textos de portada editables (vienen del plugin PlayaEscapes Core).
+// Si el plugin no está activo o el campo está vacío, se usa el texto del diseño.
+function pe_tema_portada( $campo, $defecto, $post_id = 0 ) {
+	return function_exists( 'pe_portada_texto' ) ? pe_portada_texto( $campo, $defecto, $post_id ) : $defecto;
+}

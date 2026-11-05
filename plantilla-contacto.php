@@ -28,8 +28,8 @@ $pe_paises     = function_exists( 'pe_telefonos_paises' ) ? pe_telefonos_paises(
 
 		<section class="pe-portada"<?php if ( has_post_thumbnail() ) : ?> style="background-image: url('<?php echo esc_url( get_the_post_thumbnail_url( null, 'full' ) ); ?>');"<?php endif; ?>>
 			<div class="pe-portada__textos">
-				<h1 class="pe-portada__titulo">Estamos aquí para ti</h1>
-				<p class="pe-portada__subtitulo">Tu próxima experiencia comienza con nosotros.</p>
+				<h1 class="pe-portada__titulo"><?php echo esc_html( pe_tema_portada( 'titulo', 'Estamos aquí para ti', get_the_ID() ) ); ?></h1>
+				<p class="pe-portada__subtitulo"><?php echo esc_html( pe_tema_portada( 'subtitulo', 'Tu próxima experiencia comienza con nosotros.', get_the_ID() ) ); ?></p>
 			</div>
 		</section>
 
