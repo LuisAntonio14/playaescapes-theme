@@ -20,7 +20,7 @@
 			<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/img/logo-playaescapes.svg' ); ?>" alt="Playa Escapes" width="180" height="30">
 		</a>
 
-		<nav class="pe-header__menu" aria-label="Menú principal">
+		<nav class="pe-header__menu" id="pe-menu-principal" aria-label="Menú principal">
 			<?php
 			wp_nav_menu( array(
 				'theme_location' => 'principal',
@@ -47,6 +47,12 @@
 			<?php $pe_url_reservar = function_exists( 'pe_url_formulario' ) ? pe_url_formulario() : home_url( '/' ); ?>
 			<a class="pe-boton" href="<?php echo esc_url( $pe_url_reservar ); ?>">Reservar</a>
 		</div>
+
+		<button type="button" class="pe-header__boton-menu" aria-controls="pe-menu-principal" aria-expanded="false" aria-label="Abrir menú">
+			<span></span>
+			<span></span>
+			<span></span>
+		</button>
 
 	</div>
 </header>

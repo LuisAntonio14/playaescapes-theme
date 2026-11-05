@@ -1,7 +1,7 @@
 /*
 Theme Name: PlayaEscapes
 Description: Tema de PlayaEscapes. La funcionalidad vive en el plugin PlayaEscapes Core.
-Version: 0.8.1
+Version: 0.9.0
 Text Domain: playaescapes-theme
 */
 
@@ -179,16 +179,108 @@ body > main {
 	filter: brightness(1.15);
 }
 
+/* ===== Botón del menú para celular (oculto en computadora) ===== */
+.pe-header__boton-menu {
+	display: none;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 5px;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	background: transparent;
+	border: 0;
+	color: var(--pe-azul-texto);
+	cursor: pointer;
+}
+
+.pe-header__boton-menu span {
+	display: block;
+	width: 24px;
+	height: 2px;
+	border-radius: 2px;
+	background: currentColor;
+	transition: transform 0.2s, opacity 0.2s;
+}
+
+/* Al abrir, las tres líneas se convierten en una X. */
+.pe-header__boton-menu[aria-expanded="true"] span:nth-child(1) {
+	transform: translateY(7px) rotate(45deg);
+}
+
+.pe-header__boton-menu[aria-expanded="true"] span:nth-child(2) {
+	opacity: 0;
+}
+
+.pe-header__boton-menu[aria-expanded="true"] span:nth-child(3) {
+	transform: translateY(-7px) rotate(-45deg);
+}
+
 /* ===== Pantallas medianas y celular (provisional, a revisar con Marketing) ===== */
 @media (max-width: 960px) {
 	.pe-header__contenido {
-		grid-template-columns: 1fr auto;
+		grid-template-columns: 1fr auto auto;
+		gap: 12px;
 		padding: 0 16px;
 	}
 
-	.pe-header__menu,
+	.pe-header__acciones {
+		gap: 12px;
+	}
+
 	.pe-header__telefono span {
 		display: none;
+	}
+
+	.pe-header__boton-menu {
+		display: inline-flex;
+	}
+
+	/* El menú se despliega debajo del encabezado. */
+	.pe-header__menu {
+		display: none;
+		position: absolute;
+		top: 100%;
+		left: 0;
+		right: 0;
+		background: var(--pe-blanco);
+		border-bottom: 1px solid var(--pe-header-borde);
+		box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+	}
+
+	.pe-header__menu.pe-abierto {
+		display: block;
+	}
+
+	.pe-menu {
+		flex-direction: column;
+		gap: 0;
+		padding: 8px 16px 16px;
+	}
+
+	.pe-menu a {
+		display: block;
+		padding: 14px 0;
+		border-bottom: 1px solid var(--pe-header-borde);
+	}
+
+	.pe-menu li:last-child a {
+		border-bottom: 0;
+	}
+}
+
+/* Celulares pequeños: logo y botón un poco más chicos para que todo quepa. */
+@media (max-width: 480px) {
+	.pe-header__logo img {
+		width: 140px;
+		height: auto;
+	}
+
+	.pe-header .pe-boton {
+		height: 42px;
+		padding: 8px 16px;
+		font-size: 16px;
 	}
 }
 

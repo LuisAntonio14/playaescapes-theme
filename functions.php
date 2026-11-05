@@ -35,6 +35,15 @@ function pe_tema_estilos() {
 		array( 'pe-fuentes' ),
 		wp_get_theme()->get( 'Version' )
 	);
+
+	// Menú para celular (se carga al final de la página).
+	wp_enqueue_script(
+		'pe-menu',
+		get_template_directory_uri() . '/assets/js/menu.js',
+		array(),
+		wp_get_theme()->get( 'Version' ),
+		true
+	);
 }
 add_action( 'wp_enqueue_scripts', 'pe_tema_estilos' );
 
