@@ -1,7 +1,7 @@
 /*
 Theme Name: PlayaEscapes
 Description: Tema de PlayaEscapes. La funcionalidad vive en el plugin PlayaEscapes Core.
-Version: 0.7.0
+Version: 0.8.1
 Text Domain: playaescapes-theme
 */
 
@@ -45,6 +45,28 @@ body {
 	color: var(--pe-texto);
 	font-family: var(--pe-fuente);
 	line-height: 1.5;
+
+	/* El contenido ocupa el espacio libre, así el pie queda siempre al fondo. */
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+}
+
+/* Con sesión iniciada, se descuenta la barra negra de WordPress. */
+body.admin-bar {
+	min-height: calc(100vh - 32px);
+}
+
+body > main {
+	flex: 1 0 auto;
+	width: 100%;
+	box-sizing: border-box;
+}
+
+@media (max-width: 782px) {
+	body.admin-bar {
+		min-height: calc(100vh - 46px);
+	}
 }
 
 .pe-contenedor {
@@ -802,6 +824,92 @@ button.pe-boton {
 @media (max-width: 600px) {
 	.pe-formulario:not(.pe-contacto) > p {
 		grid-column: 1 / -1 !important;
+	}
+}
+
+/* ===== Plantilla general de páginas ===== */
+.pe-pagina {
+	max-width: 800px;
+	margin: 0 auto;
+	padding: 120px 20px 100px;
+}
+
+.pe-pagina__encabezado {
+	margin-bottom: 48px;
+}
+
+.pe-pagina__titulo {
+	margin: 0;
+	color: var(--pe-titulo);
+	font-size: 48px;
+	font-weight: 700;
+	line-height: 57.6px;
+}
+
+.pe-pagina__subtitulo {
+	margin: 16px 0 0;
+	color: var(--pe-texto);
+	font-size: 22px;
+	line-height: 30px;
+}
+
+.pe-pagina__contenido {
+	color: var(--pe-texto);
+	font-size: 18px;
+	line-height: 28px;
+}
+
+.pe-pagina__contenido > * {
+	margin-top: 0;
+	margin-bottom: 20px;
+}
+
+.pe-pagina__contenido h2 {
+	margin-top: 40px;
+	color: var(--pe-azul-texto);
+	font-size: 28px;
+	line-height: 34px;
+}
+
+.pe-pagina__contenido h3 {
+	margin-top: 32px;
+	color: var(--pe-azul-texto);
+	font-size: 22px;
+	line-height: 28px;
+}
+
+.pe-pagina__contenido ul,
+.pe-pagina__contenido ol {
+	padding-left: 24px;
+}
+
+.pe-pagina__contenido li {
+	margin-bottom: 8px;
+}
+
+.pe-pagina__contenido a {
+	color: var(--pe-azul-boton);
+}
+
+.pe-pagina__contenido img {
+	max-width: 100%;
+	height: auto;
+	border-radius: var(--pe-radio-tarjeta);
+}
+
+@media (max-width: 782px) {
+	.pe-pagina {
+		padding: 64px 16px;
+	}
+
+	.pe-pagina__titulo {
+		font-size: 32px;
+		line-height: 40px;
+	}
+
+	.pe-pagina__subtitulo {
+		font-size: 18px;
+		line-height: 26px;
 	}
 }
 
