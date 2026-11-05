@@ -1,7 +1,7 @@
 /*
 Theme Name: PlayaEscapes
 Description: Tema de PlayaEscapes. La funcionalidad vive en el plugin PlayaEscapes Core.
-Version: 0.6.0
+Version: 0.7.0
 Text Domain: playaescapes-theme
 */
 
@@ -707,3 +707,101 @@ button.pe-boton {
 		line-height: 28px;
 	}
 }
+
+/* ===== Formulario de reserva (provisional, hasta tener el diseño del flujo de reserva) ===== */
+/* Solo aplica al formulario de reserva; el de Contacto tiene la clase pe-contacto. */
+.pe-formulario:not(.pe-contacto) {
+	display: grid;
+	grid-template-columns: repeat(6, 1fr);
+	gap: 20px 16px;
+	max-width: 720px;
+}
+
+/* Por defecto, cada campo ocupa todo el ancho. */
+.pe-formulario:not(.pe-contacto) > * {
+	grid-column: 1 / -1;
+}
+
+/* Campos que van lado a lado (mitad del ancho). */
+.pe-formulario:not(.pe-contacto) > p:has(#pe_f_llegada),
+.pe-formulario:not(.pe-contacto) > p:has(#pe_f_salida),
+.pe-formulario:not(.pe-contacto) > p:has(#pe_f_nombre),
+.pe-formulario:not(.pe-contacto) > p:has(#pe_f_apellido),
+.pe-formulario:not(.pe-contacto) > p:has(#pe_f_correo),
+.pe-formulario:not(.pe-contacto) > p:has(#pe_f_correo2),
+.pe-formulario:not(.pe-contacto) > p:has(#pe_f_telefono),
+.pe-formulario:not(.pe-contacto) > p:has(#pe_f_pais) {
+	grid-column: span 3;
+}
+
+/* Adultos, niños y habitaciones en tres columnas. */
+.pe-formulario:not(.pe-contacto) > p:has(#pe_f_adultos),
+.pe-formulario:not(.pe-contacto) > p:has(#pe_f_ninos),
+.pe-formulario:not(.pe-contacto) > p:has(#pe_f_habitaciones) {
+	grid-column: span 2;
+}
+
+.pe-formulario:not(.pe-contacto) p {
+	margin: 0;
+}
+
+.pe-formulario:not(.pe-contacto) label {
+	display: block;
+	margin-bottom: 8px;
+	color: #214f86; /* Mismo azul de las etiquetas de Contacto */
+	font-family: var(--pe-fuente-texto);
+	font-size: 14px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 1.25px;
+}
+
+.pe-formulario:not(.pe-contacto) input,
+.pe-formulario:not(.pe-contacto) select {
+	width: 100%;
+	box-sizing: border-box;
+	padding: 14px 16px;
+	background: var(--pe-blanco);
+	border: 1px solid rgba(180, 182, 189, 0.76);
+	border-radius: 4px;
+	color: var(--pe-texto);
+	font-family: var(--pe-fuente);
+	font-size: 16px;
+	line-height: 24px;
+}
+
+.pe-formulario:not(.pe-contacto) input:focus,
+.pe-formulario:not(.pe-contacto) select:focus {
+	outline: 2px solid var(--pe-azul-boton);
+	outline-offset: 0;
+}
+
+/* Botón "Proceder a reservar" con el estilo del botón principal. */
+.pe-formulario:not(.pe-contacto) button[type="submit"] {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	height: 50px;
+	padding: 10px 25px;
+	border: 0;
+	border-radius: var(--pe-radio-boton);
+	background: var(--pe-azul-boton);
+	color: var(--pe-blanco);
+	font-family: var(--pe-fuente);
+	font-size: 18px;
+	font-weight: 700;
+	letter-spacing: 0.33px;
+	cursor: pointer;
+}
+
+.pe-formulario:not(.pe-contacto) button[type="submit"]:hover {
+	filter: brightness(1.15);
+}
+
+/* En celular, todos los campos a todo lo ancho. */
+@media (max-width: 600px) {
+	.pe-formulario:not(.pe-contacto) > p {
+		grid-column: 1 / -1 !important;
+	}
+}
+
