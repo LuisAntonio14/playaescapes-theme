@@ -1,7 +1,7 @@
 /*
 Theme Name: PlayaEscapes
 Description: Tema de PlayaEscapes. La funcionalidad vive en el plugin PlayaEscapes Core.
-Version: 0.10.0
+Version: 0.11.0
 Text Domain: playaescapes-theme
 */
 
@@ -1005,144 +1005,366 @@ button.pe-boton {
 	}
 }
 
-/* ===== Artículo del blog (estructura del demo de Vercel) ===== */
+/* ===== Artículo del blog (diseño de Marketing) ===== */
+.pe-articulo {
+	--pe-fuente-titulos: "Playfair Display", Georgia, serif;
+	background: #fafcfe; /* Figma: color/grey/99 */
+	color: #222f3f;
+}
+
+/* Portada: imagen a todo lo ancho con degradado; textos encima, abajo */
 .pe-articulo__portada {
-	height: 520px;
-	background: var(--pe-azul-texto);
+	position: relative;
+	display: flex;
+	align-items: flex-end;
+	justify-content: center;
+	height: 80vh;
+	min-height: 560px;
+	max-height: 1080px;
+	overflow: hidden;
+	background: var(--pe-azul-texto); /* Se ve si el artículo no tiene imagen destacada */
 }
 
 .pe-articulo__imagen {
-	display: block;
+	position: absolute;
+	inset: 0;
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
 }
 
-.pe-articulo__cuerpo {
+.pe-articulo__portada::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(0deg, rgba(0, 0, 5, 0.97) 0%, rgba(0, 0, 5, 0.3) 50%, rgba(0, 0, 5, 0.1) 100%);
+}
+
+.pe-articulo__portada-textos {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 15px;
+	width: 100%;
 	max-width: 800px;
-	margin: 0 auto;
-	padding: 64px 20px 100px;
+	padding: 0 32px 80px;
 	box-sizing: border-box;
 }
 
 .pe-articulo__categorias {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 8px;
+	gap: 12px;
 	list-style: none;
-	margin: 0 0 16px;
+	margin: 0;
 	padding: 0;
-	color: #214f86; /* Mismo azul de las etiquetas de Contacto */
-	font-family: var(--pe-fuente-texto);
-	font-size: 16px;
-	font-weight: 600;
-	text-transform: uppercase;
-	letter-spacing: 1.25px;
 }
 
-.pe-articulo__categorias li + li::before {
-	content: "·";
-	margin-right: 8px;
+.pe-articulo__categorias li {
+	padding: 5px 12px;
+	border: 1px solid rgba(255, 255, 255, 0.45);
+	border-radius: 999px;
+	background: rgba(0, 0, 0, 0.3);
+	color: var(--pe-azul-claro);
+	font-family: var(--pe-fuente-texto);
+	font-size: 10.9px;
+	font-weight: 700;
+	line-height: 17.95px;
+	letter-spacing: 1.31px;
+	text-transform: uppercase;
+}
+
+.pe-articulo__titulo {
+	margin: 0;
+	color: var(--pe-blanco);
+	font-family: var(--pe-fuente-titulos);
+	font-size: 60px;
+	font-weight: 700;
+	line-height: 69px;
+	text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
 }
 
 .pe-articulo__fecha {
-	margin: 16px 0 0;
-	color: var(--pe-texto);
+	margin: 0;
+	color: rgba(255, 255, 255, 0.5);
 	font-family: var(--pe-fuente-texto);
-	font-size: 14px;
+	font-size: 12.8px;
+	line-height: 21.12px;
+	letter-spacing: 0.64px;
 }
 
+/* Párrafo de entrada (extracto) en franja blanca */
 .pe-articulo__entrada {
-	margin: 24px 0 0;
-	color: var(--pe-texto);
-	font-size: 20px;
+	padding: 48px 32px;
+	background: var(--pe-blanco);
+	border-bottom: 1px solid #d9dfe6;
+}
+
+.pe-articulo__entrada p {
+	max-width: 696px;
+	margin: 0 auto;
+	padding-left: 24px;
+	box-sizing: border-box;
+	border-left: 3px solid #214f86;
+	color: #222f3f;
+	font-family: var(--pe-fuente-titulos);
+	font-size: 22.4px;
+	font-style: italic;
+	line-height: 38px;
+}
+
+/* Cuerpo del artículo */
+.pe-articulo__cuerpo {
+	max-width: 760px;
+	margin: 0 auto;
+	padding: 80px 32px;
+	box-sizing: border-box;
+}
+
+.pe-articulo__contenido {
+	padding-bottom: 48px;
+	border-bottom: 1px solid #d9dfe6;
+	color: #222f3f;
+	font-family: var(--pe-fuente-texto);
+	font-size: 16.8px;
+	line-height: 31px;
+}
+
+.pe-articulo__contenido > * {
+	margin-top: 0;
+	margin-bottom: 20px;
+}
+
+.pe-articulo__contenido h2 {
+	margin: 40px 0 24px;
+	padding-top: 24px;
+	border-top: 1px solid #d9dfe6;
+	color: #222f3f;
+	font-family: var(--pe-fuente-titulos);
+	font-size: 32px;
+	font-weight: 700;
+	line-height: 38.4px;
+}
+
+.pe-articulo__contenido > h2:first-child {
+	margin-top: 0;
+}
+
+.pe-articulo__contenido h3 {
+	margin: 32px 0 16px;
+	color: #222f3f;
+	font-family: var(--pe-fuente-titulos);
+	font-size: 24px;
+	font-weight: 700;
 	line-height: 30px;
 }
 
-/* "Tip" del artículo: se escribe con el bloque Cita (Quote). */
-.pe-pagina__contenido blockquote {
-	margin: 32px 0;
-	padding: 20px 24px;
-	border-left: 4px solid var(--pe-azul-boton);
-	border-radius: 4px;
-	background: var(--pe-blanco);
+.pe-articulo__contenido strong {
+	font-weight: 700;
 }
 
-.pe-pagina__contenido blockquote p {
+.pe-articulo__contenido a {
+	color: #214f86;
+}
+
+.pe-articulo__contenido img {
+	max-width: 100%;
+	height: auto;
+	border-radius: var(--pe-radio-tarjeta);
+}
+
+/* Listas cuyo elemento empieza en negritas (p. ej. "Día 1 — ..."): cada título se ve como tarjeta. */
+.pe-articulo__contenido ul:has(> li > strong:first-child) {
+	list-style: none;
+	padding-left: 0;
+}
+
+.pe-articulo__contenido li {
+	margin-bottom: 20px;
+}
+
+.pe-articulo__contenido li > strong:first-child {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	margin-bottom: 16px;
+	padding: 20px 24px;
+	border-left: 3px solid #214f86;
+	border-radius: 10px;
+	background: var(--pe-blanco);
+	line-height: 28.56px;
+}
+
+.pe-articulo__contenido li > strong:first-child::before {
+	content: "";
+	flex: 0 0 8px;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #214f86;
+}
+
+/* "Tip": bloque Cita (Quote) */
+.pe-articulo__contenido blockquote {
+	margin: 32px 0;
+	padding: 28px 32px;
+	border-left: 3px solid #214f86;
+	border-radius: 10px;
+	background: linear-gradient(168deg, rgba(70, 135, 216, 0.08) 0%, #ffffff 100%);
+	font-family: var(--pe-fuente-titulos);
+	font-size: 17.6px;
+	font-style: italic;
+	line-height: 29px;
+}
+
+.pe-articulo__contenido blockquote p {
 	margin: 0;
 }
 
-.pe-pagina__contenido strong {
-	color: var(--pe-titulo);
+.pe-articulo__contenido blockquote cite {
+	display: block;
+	margin-top: 8px;
+	font-size: 14px;
+	font-style: normal;
 }
 
 /* Recuadro de conversión */
 .pe-articulo__cta {
-	margin-top: 56px;
+	margin-top: 48px;
 	padding: 40px;
-	border-radius: var(--pe-radio-tarjeta);
-	background: var(--pe-azul-texto);
-	color: var(--pe-blanco);
+	border: 1px solid #d9dfe6;
+	border-radius: 16px;
+	background: radial-gradient(ellipse 141% 71% at 0% 50%, rgba(70, 135, 216, 0.06) 0%, rgba(70, 135, 216, 0) 60%), #ffffff;
 }
 
 .pe-articulo__cta-previo {
-	margin: 0 0 8px;
-	color: var(--pe-azul-claro);
-	font-size: 16px;
-	font-weight: 700;
+	margin: 0 0 4px;
+	color: #214f86;
+	font-family: var(--pe-fuente-texto);
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 18.15px;
+	letter-spacing: 1.98px;
 	text-transform: uppercase;
-	letter-spacing: 1.25px;
 }
 
 .pe-articulo__cta-titulo {
-	margin: 0 0 8px;
-	font-size: 32px;
-	font-weight: 700;
-	line-height: 38px;
+	margin: 0;
+	color: #222f3f;
+	font-family: var(--pe-fuente-titulos);
+	font-size: 28px;
+	font-weight: 600;
+	line-height: 46.2px;
 }
 
 .pe-articulo__cta-texto {
-	margin: 0 0 24px;
-	font-size: 18px;
-	line-height: 26px;
+	margin: 0;
+	color: #535c67;
+	font-family: var(--pe-fuente-texto);
+	font-size: 13.6px;
+	line-height: 22.44px;
 }
 
 .pe-articulo__cta-botones {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 16px;
+	margin-top: 24px;
 }
 
-/* En el recuadro azul, el botón principal va en blanco para que resalte. */
-.pe-articulo__cta .pe-boton {
-	background: var(--pe-blanco);
-	color: var(--pe-azul-boton);
-}
-
-.pe-articulo__cta .pe-boton--whatsapp {
-	background: var(--pe-verde-whatsapp);
-	color: var(--pe-blanco);
-}
-
-.pe-articulo__volver {
-	display: inline-block;
-	margin-top: 32px;
-	color: var(--pe-azul-texto);
-	font-weight: 700;
+.pe-articulo__boton {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 13px 32px;
+	border-radius: 8px;
+	font-family: var(--pe-fuente-texto);
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 16px;
+	letter-spacing: 0.32px;
 	text-decoration: none;
 }
 
-.pe-articulo__volver:hover {
-	text-decoration: underline;
+.pe-articulo__boton--principal {
+	border: 1px solid #214f86;
+	background: #214f86;
+	color: var(--pe-blanco);
 }
 
+.pe-articulo__boton--secundario {
+	border: 1px solid rgba(70, 135, 216, 0.5);
+	background: transparent;
+	color: #222f3f;
+}
+
+.pe-articulo__boton:hover {
+	filter: brightness(1.1);
+}
+
+.pe-articulo__boton--secundario:hover {
+	background: rgba(70, 135, 216, 0.08);
+}
+
+/* Volver al blog */
+.pe-articulo__volver {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin-top: 48px;
+	color: #535c67;
+	font-family: var(--pe-fuente-texto);
+	font-size: 13.1px;
+	font-weight: 600;
+	line-height: 21.65px;
+	letter-spacing: 0.66px;
+	text-transform: uppercase;
+	text-decoration: none;
+}
+
+.pe-articulo__volver svg {
+	width: 16px;
+	height: 16px;
+}
+
+.pe-articulo__volver:hover {
+	color: #214f86;
+}
+
+/* Artículo en celular (provisional, a revisar con Marketing) */
 @media (max-width: 782px) {
 	.pe-articulo__portada {
-		height: 280px;
+		height: auto;
+		min-height: 420px;
+	}
+
+	.pe-articulo__portada-textos {
+		padding: 120px 16px 40px;
+	}
+
+	.pe-articulo__titulo {
+		font-size: 36px;
+		line-height: 42px;
+	}
+
+	.pe-articulo__entrada {
+		padding: 32px 16px;
+	}
+
+	.pe-articulo__entrada p {
+		padding-left: 16px;
+		font-size: 18px;
+		line-height: 30px;
 	}
 
 	.pe-articulo__cuerpo {
-		padding: 40px 16px 64px;
+		padding: 48px 16px;
+	}
+
+	.pe-articulo__contenido h2 {
+		font-size: 26px;
+		line-height: 32px;
 	}
 
 	.pe-articulo__cta {
@@ -1150,7 +1372,7 @@ button.pe-boton {
 	}
 
 	.pe-articulo__cta-titulo {
-		font-size: 24px;
+		font-size: 22px;
 		line-height: 30px;
 	}
 }

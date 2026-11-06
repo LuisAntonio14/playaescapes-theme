@@ -25,7 +25,7 @@ function pe_tema_estilos() {
 	// Tipografías del diseño: Lato (400 y 700) e Inter (400 y 600).
 	wp_enqueue_style(
 		'pe-fuentes',
-		'https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Lato:wght@400;700;900&display=swap',		array(),
+		'https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lato:wght@400;700;900&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap',		array(),
 		null
 	);
 

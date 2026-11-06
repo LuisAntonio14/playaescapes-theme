@@ -1,7 +1,6 @@
 <?php
 /**
- * Artículo del blog. Estructura tomada del demo de Vercel (referencia indicada en la reunión),
- * con los colores y tipografías de la plantilla de Marketing.
+ * Artículo del blog. Diseño de Marketing (Figma), basado en la estructura del demo de Vercel.
  * Solo aplica a las entradas (Posts); promociones y hoteles no lo usan.
  */
 
@@ -16,25 +15,22 @@ $pe_wa_numero         = function_exists( 'pe_ajuste' ) ? pe_ajuste( 'whatsapp_nu
 
 <main class="pe-articulo">
 	<?php while ( have_posts() ) : the_post(); ?>
+		<?php
+		// Categorías del artículo, sin mostrar "Sin categoría".
+		$pe_categorias = array();
+		foreach ( get_the_category() as $pe_categoria ) {
+			if ( (int) $pe_categoria->term_id !== $pe_categoria_default ) {
+				$pe_categorias[] = $pe_categoria->name;
+			}
+		}
+		?>
 
-		<?php if ( has_post_thumbnail() ) : ?>
-			<div class="pe-articulo__portada">
+		<section class="pe-articulo__portada">
+			<?php if ( has_post_thumbnail() ) : ?>
 				<?php the_post_thumbnail( 'full', array( 'class' => 'pe-articulo__imagen', 'alt' => '' ) ); ?>
-			</div>
-		<?php endif; ?>
+			<?php endif; ?>
 
-		<article <?php post_class( 'pe-articulo__cuerpo' ); ?>>
-
-			<header class="pe-pagina__encabezado">
-				<?php
-				// Categorías del artículo, sin mostrar "Sin categoría".
-				$pe_categorias = array();
-				foreach ( get_the_category() as $pe_categoria ) {
-					if ( (int) $pe_categoria->term_id !== $pe_categoria_default ) {
-						$pe_categorias[] = $pe_categoria->name;
-					}
-				}
-				?>
+			<div class="pe-articulo__portada-textos">
 				<?php if ( $pe_categorias ) : ?>
 					<ul class="pe-articulo__categorias">
 						<?php foreach ( $pe_categorias as $pe_nombre ) : ?>
@@ -43,38 +39,46 @@ $pe_wa_numero         = function_exists( 'pe_ajuste' ) ? pe_ajuste( 'whatsapp_nu
 					</ul>
 				<?php endif; ?>
 
-				<h1 class="pe-pagina__titulo"><?php the_title(); ?></h1>
+				<h1 class="pe-articulo__titulo"><?php the_title(); ?></h1>
 				<p class="pe-articulo__fecha"><?php echo esc_html( get_the_date( 'j \d\e F \d\e Y' ) ); ?> · Playa Escapes</p>
+			</div>
+		</section>
 
-				<?php if ( has_excerpt() ) : ?>
-					<p class="pe-articulo__entrada"><?php echo esc_html( get_the_excerpt() ); ?></p>
-				<?php endif; ?>
-			</header>
+		<?php if ( has_excerpt() ) : ?>
+			<div class="pe-articulo__entrada">
+				<p><?php echo esc_html( get_the_excerpt() ); ?></p>
+			</div>
+		<?php endif; ?>
 
-			<div class="pe-pagina__contenido">
+		<article <?php post_class( 'pe-articulo__cuerpo' ); ?>>
+
+			<div class="pe-articulo__contenido">
 				<?php the_content(); ?>
 			</div>
 
-			<?php // Recuadro de conversión, como en el demo. Textos POR CONFIRMAR con Marketing y Dani. ?>
+			<?php // Recuadro de conversión. Textos POR CONFIRMAR con Marketing y Dani. ?>
 			<aside class="pe-articulo__cta">
 				<p class="pe-articulo__cta-previo">¿Te interesa este hotel?</p>
 				<h2 class="pe-articulo__cta-titulo">Reserva con un especialista Sandos</h2>
 				<p class="pe-articulo__cta-texto">Sin costo adicional. Respuesta en 24 horas.</p>
 
 				<div class="pe-articulo__cta-botones">
-					<a class="pe-boton" href="<?php echo esc_url( $pe_url_reservar ); ?>">Reservar ahora</a>
+					<a class="pe-articulo__boton pe-articulo__boton--principal" href="<?php echo esc_url( $pe_url_reservar ); ?>">Reservar ahora</a>
 
 					<?php
 					if ( '' !== $pe_wa_numero ) :
 						$pe_wa_mensaje = trim( pe_ajuste( 'whatsapp_mensaje' ) . ' (Artículo: ' . get_the_title() . ')' );
 						$pe_wa_url     = 'https://wa.me/' . $pe_wa_numero . '?text=' . rawurlencode( $pe_wa_mensaje );
 						?>
-						<a class="pe-boton pe-boton--whatsapp" href="<?php echo esc_url( $pe_wa_url ); ?>" target="_blank" rel="noopener">WhatsApp directo</a>
+						<a class="pe-articulo__boton pe-articulo__boton--secundario" href="<?php echo esc_url( $pe_wa_url ); ?>" target="_blank" rel="noopener">WhatsApp directo</a>
 					<?php endif; ?>
 				</div>
 			</aside>
 
-			<a class="pe-articulo__volver" href="<?php echo esc_url( $pe_url_blog ); ?>">&larr; Volver al blog</a>
+			<a class="pe-articulo__volver" href="<?php echo esc_url( $pe_url_blog ); ?>">
+				<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+				Volver al blog
+			</a>
 
 		</article>
 	<?php endwhile; ?>
