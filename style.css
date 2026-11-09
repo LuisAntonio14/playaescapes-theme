@@ -1,7 +1,7 @@
 /*
 Theme Name: PlayaEscapes
 Description: Tema de PlayaEscapes. La funcionalidad vive en el plugin PlayaEscapes Core.
-Version: 0.11.0
+Version: 0.12.0
 Text Domain: playaescapes-theme
 */
 
@@ -672,7 +672,7 @@ button.pe-boton {
 	color: #214f86; /* Figma: color/azure/33 */
 	font-family: var(--pe-fuente-texto);
 	font-size: 16px;
-	font-weight: 600;
+	font-weight: 700;
 	text-transform: uppercase;
 	letter-spacing: 1.98px;
 	line-height: 18.15px;
@@ -697,12 +697,20 @@ button.pe-boton {
 }
 
 .pe-dato__paises {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 260px));
+	gap: 26px 32px;
 	list-style: none;
-	margin: 8px 0 0;
+	margin: 0;
 	padding: 0;
 	color: var(--pe-texto);
-	font-size: 16px;
-	line-height: 24px;
+	font-size: 18px;
+	line-height: 26px;
+}
+
+.pe-dato__paises strong {
+	display: block;
+	font-weight: 700;
 }
 
 .pe-redes {
@@ -819,6 +827,11 @@ button.pe-boton {
 	.pe-portada__subtitulo {
 		font-size: 22px;
 		line-height: 28px;
+	}
+
+	.pe-dato__paises {
+		grid-template-columns: 1fr;
+		gap: 16px;
 	}
 }
 
