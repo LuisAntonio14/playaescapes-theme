@@ -60,8 +60,7 @@ $pe_wa_numero         = function_exists( 'pe_ajuste' ) ? pe_ajuste( 'whatsapp_nu
 			<aside class="pe-articulo__cta">
 				<p class="pe-articulo__cta-previo">¿Te interesa este hotel?</p>
 				<h2 class="pe-articulo__cta-titulo">Reserva con un especialista Sandos</h2>
-				<p class="pe-articulo__cta-texto">Sin costo adicional. Respuesta en 24 horas.</p>
-
+				<p class="pe-articulo__cta-texto">Servicio sin costo adicional. Cotización en menos de un día hábil.</p>
 				<div class="pe-articulo__cta-botones">
 					<a class="pe-articulo__boton pe-articulo__boton--principal" href="<?php echo esc_url( $pe_url_reservar ); ?>">Reservar ahora</a>
 
