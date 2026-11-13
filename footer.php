@@ -15,12 +15,12 @@ $pe_terminos = function_exists( 'pe_url_pagina_ajuste' ) ? pe_url_pagina_ajuste(
 
 			<div class="pe-pie__marca">
 				<img class="pe-pie__logo" src="<?php echo esc_url( get_template_directory_uri() . '/assets/img/logo-playaescapes.svg' ); ?>" alt="Playa Escapes" width="180" height="30">
-				<p class="pe-pie__descripcion">Agencia especializada en Sandos Hotels &amp; Resorts. Cancún, Riviera Maya y Los Cabos.</p>
+				<p class="pe-pie__descripcion"><?php echo esc_html( pe_tema_t( 'Agencia especializada en Sandos Hotels & Resorts. Cancún, Riviera Maya y Los Cabos.' ) ); ?></p>
 			</div>
 
 			<?php if ( has_nav_menu( 'pie_destinos' ) ) : ?>
-				<nav class="pe-pie__columna" aria-label="Destinos">
-					<h2 class="pe-pie__titulo">Destinos</h2>
+				<nav class="pe-pie__columna" aria-label="<?php echo esc_attr( pe_tema_t( 'Destinos' ) ); ?>">
+					<h2 class="pe-pie__titulo"><?php echo esc_html( pe_tema_t( 'Destinos' ) ); ?></h2>
 					<?php
 					wp_nav_menu( array(
 						'theme_location' => 'pie_destinos',
@@ -34,14 +34,14 @@ $pe_terminos = function_exists( 'pe_url_pagina_ajuste' ) ? pe_url_pagina_ajuste(
 			<?php endif; ?>
 
 			<?php if ( $pe_aviso || $pe_terminos ) : ?>
-				<nav class="pe-pie__columna" aria-label="Legal">
-					<h2 class="pe-pie__titulo">Legal</h2>
+				<nav class="pe-pie__columna" aria-label="<?php echo esc_attr( pe_tema_t( 'Legal' ) ); ?>">
+					<h2 class="pe-pie__titulo"><?php echo esc_html( pe_tema_t( 'Legal' ) ); ?></h2>
 					<ul class="pe-pie__lista">
 						<?php if ( $pe_aviso ) : ?>
-							<li><a href="<?php echo esc_url( $pe_aviso ); ?>">Aviso de privacidad</a></li>
+							<li><a href="<?php echo esc_url( $pe_aviso ); ?>"><?php echo esc_html( pe_tema_t( 'Aviso de privacidad' ) ); ?></a></li>
 						<?php endif; ?>
 						<?php if ( $pe_terminos ) : ?>
-							<li><a href="<?php echo esc_url( $pe_terminos ); ?>">Términos y condiciones</a></li>
+							<li><a href="<?php echo esc_url( $pe_terminos ); ?>"><?php echo esc_html( pe_tema_t( 'Términos y condiciones' ) ); ?></a></li>
 						<?php endif; ?>
 					</ul>
 				</nav>
@@ -52,8 +52,8 @@ $pe_terminos = function_exists( 'pe_url_pagina_ajuste' ) ? pe_url_pagina_ajuste(
 		<hr class="pe-pie__linea">
 
 		<div class="pe-pie__inferior">
-			<p>&copy; <?php echo esc_html( date_i18n( 'Y' ) ); ?> Playa Escapes. Todos los derechos reservados.</p>
-			<p>Especialistas en Sandos Hotels &amp; Resorts</p>
+			<p><?php echo esc_html( sprintf( pe_tema_t( '© %s Playa Escapes. Todos los derechos reservados.' ), date_i18n( 'Y' ) ) ); ?></p>
+			<p><?php echo esc_html( pe_tema_t( 'Especialistas en Sandos Hotels & Resorts' ) ); ?></p>
 		</div>
 
 	</div>

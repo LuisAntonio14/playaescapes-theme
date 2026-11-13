@@ -13,8 +13,8 @@ $pe_categoria_default = (int) get_option( 'default_category' );
 
 	<?php $pe_pagina_blog = (int) get_option( 'page_for_posts' ); ?>
 	<header class="pe-blog__encabezado">
-		<p class="pe-blog__eyebrow"><?php echo esc_html( pe_tema_portada( 'etiqueta', 'Blog de viajes', $pe_pagina_blog ) ); ?></p>
-		<h1 class="pe-blog__titulo"><?php echo esc_html( pe_tema_portada( 'titulo', 'Guías e inspiración para Sandos Hotels', $pe_pagina_blog ) ); ?></h1>
+		<p class="pe-blog__eyebrow"><?php echo esc_html( pe_tema_portada( 'etiqueta', pe_tema_t( 'Blog de viajes' ), $pe_pagina_blog ) ); ?></p>
+		<h1 class="pe-blog__titulo"><?php echo esc_html( pe_tema_portada( 'titulo', pe_tema_t( 'Guías e inspiración para Sandos Hotels' ), $pe_pagina_blog ) ); ?></h1>
 	</header>
 
 	<?php if ( have_posts() ) : ?>
@@ -44,11 +44,11 @@ $pe_categoria_default = (int) get_option( 'default_category' );
 						<p class="pe-tarjeta__resumen"><?php echo esc_html( get_the_excerpt() ); ?></p>
 
 						<p class="pe-tarjeta__fecha">
-							<?php echo esc_html( get_the_date( 'j \d\e F \d\e Y' ) ); ?> · Playa Escapes
+							<?php echo esc_html( get_the_date( pe_tema_t( 'j \d\e F \d\e Y' ) ) ); ?> · Playa Escapes
 						</p>
 
 						<a class="pe-tarjeta__boton" href="<?php the_permalink(); ?>">
-							Ver más
+							<?php echo esc_html( pe_tema_t( 'Ver más' ) ); ?>
 							<svg viewBox="0 0 29 21" aria-hidden="true"><path d="M1 10.5h26M18 2l9 8.5L18 19" fill="none" stroke="currentColor" stroke-width="2"/></svg>
 						</a>
 					</div>
@@ -59,13 +59,13 @@ $pe_categoria_default = (int) get_option( 'default_category' );
 
 		<?php
 		the_posts_pagination( array(
-			'prev_text' => 'Anterior',
-			'next_text' => 'Siguiente',
+			'prev_text' => esc_html( pe_tema_t( 'Anterior' ) ),
+			'next_text' => esc_html( pe_tema_t( 'Siguiente' ) ),
 		) );
 		?>
 
 	<?php else : ?>
-		<p>Muy pronto publicaremos nuestras primeras guías de viaje.</p>
+		<p><?php echo esc_html( pe_tema_t( 'Muy pronto publicaremos nuestras primeras guías de viaje.' ) ); ?></p>
 	<?php endif; ?>
 
 </main>

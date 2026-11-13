@@ -8,9 +8,13 @@
 		return;
 	}
 
+	// Los textos vienen del HTML (traducibles desde Languages > Translations).
+	var textoAbrir = boton.getAttribute('data-abrir') || 'Abrir menú';
+	var textoCerrar = boton.getAttribute('data-cerrar') || 'Cerrar menú';
+
 	function cerrar() {
 		boton.setAttribute('aria-expanded', 'false');
-		boton.setAttribute('aria-label', 'Abrir menú');
+		boton.setAttribute('aria-label', textoAbrir);
 		menu.classList.remove('pe-abierto');
 	}
 
@@ -20,7 +24,7 @@
 			cerrar();
 		} else {
 			boton.setAttribute('aria-expanded', 'true');
-			boton.setAttribute('aria-label', 'Cerrar menú');
+			boton.setAttribute('aria-label', textoCerrar);
 			menu.classList.add('pe-abierto');
 		}
 	});

@@ -16,11 +16,11 @@
 <header class="pe-header">
 	<div class="pe-header__contenido">
 
-		<a class="pe-header__logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="Playa Escapes, ir al inicio">
+		<a class="pe-header__logo" href="<?php echo esc_url( function_exists( 'pll_home_url' ) ? pll_home_url() : home_url( '/' ) ); ?>" aria-label="<?php echo esc_attr( pe_tema_t( 'Playa Escapes, ir al inicio' ) ); ?>">
 			<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/img/logo-playaescapes.svg' ); ?>" alt="Playa Escapes" width="180" height="30">
 		</a>
 
-		<nav class="pe-header__menu" id="pe-menu-principal" aria-label="Menú principal">
+		<nav class="pe-header__menu" id="pe-menu-principal" aria-label="<?php echo esc_attr( pe_tema_t( 'Menú principal' ) ); ?>">
 			<?php
 			wp_nav_menu( array(
 				'theme_location' => 'principal',
@@ -45,10 +45,10 @@
 			<?php endif; ?>
 
 			<?php $pe_url_reservar = function_exists( 'pe_url_formulario' ) ? pe_url_formulario() : home_url( '/' ); ?>
-			<a class="pe-boton" href="<?php echo esc_url( $pe_url_reservar ); ?>">Reservar</a>
+			<a class="pe-boton" href="<?php echo esc_url( $pe_url_reservar ); ?>"><?php echo esc_html( pe_tema_t( 'Reservar' ) ); ?></a>
 		</div>
 
-		<button type="button" class="pe-header__boton-menu" aria-controls="pe-menu-principal" aria-expanded="false" aria-label="Abrir menú">
+		<button type="button" class="pe-header__boton-menu" aria-controls="pe-menu-principal" aria-expanded="false" aria-label="<?php echo esc_attr( pe_tema_t( 'Abrir menú' ) ); ?>" data-abrir="<?php echo esc_attr( pe_tema_t( 'Abrir menú' ) ); ?>" data-cerrar="<?php echo esc_attr( pe_tema_t( 'Cerrar menú' ) ); ?>">
 			<span></span>
 			<span></span>
 			<span></span>

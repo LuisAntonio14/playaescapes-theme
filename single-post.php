@@ -40,7 +40,7 @@ $pe_wa_numero         = function_exists( 'pe_ajuste' ) ? pe_ajuste( 'whatsapp_nu
 				<?php endif; ?>
 
 				<h1 class="pe-articulo__titulo"><?php the_title(); ?></h1>
-				<p class="pe-articulo__fecha"><?php echo esc_html( get_the_date( 'j \d\e F \d\e Y' ) ); ?> · Playa Escapes</p>
+				<p class="pe-articulo__fecha"><?php echo esc_html( get_the_date( pe_tema_t( 'j \d\e F \d\e Y' ) ) ); ?> · Playa Escapes</p>
 			</div>
 		</section>
 
@@ -58,25 +58,25 @@ $pe_wa_numero         = function_exists( 'pe_ajuste' ) ? pe_ajuste( 'whatsapp_nu
 
 			<?php // Recuadro de conversión. Textos POR CONFIRMAR con Marketing y Dani. ?>
 			<aside class="pe-articulo__cta">
-				<p class="pe-articulo__cta-previo">¿Te interesa este hotel?</p>
-				<h2 class="pe-articulo__cta-titulo">Reserva con un especialista Sandos</h2>
-				<p class="pe-articulo__cta-texto">Servicio sin costo adicional. Cotización en menos de un día hábil.</p>
+				<p class="pe-articulo__cta-previo"><?php echo esc_html( pe_tema_t( '¿Te interesa este hotel?' ) ); ?></p>
+				<h2 class="pe-articulo__cta-titulo"><?php echo esc_html( pe_tema_t( 'Reserva con un especialista Sandos' ) ); ?></h2>
+				<p class="pe-articulo__cta-texto"><?php echo esc_html( pe_tema_t( 'Servicio sin costo adicional. Cotización en menos de un día hábil.' ) ); ?></p>
 				<div class="pe-articulo__cta-botones">
-					<a class="pe-articulo__boton pe-articulo__boton--principal" href="<?php echo esc_url( $pe_url_reservar ); ?>">Reservar ahora</a>
+					<a class="pe-articulo__boton pe-articulo__boton--principal" href="<?php echo esc_url( $pe_url_reservar ); ?>"><?php echo esc_html( pe_tema_t( 'Reservar ahora' ) ); ?></a>
 
 					<?php
 					if ( '' !== $pe_wa_numero ) :
-						$pe_wa_mensaje = trim( pe_ajuste( 'whatsapp_mensaje' ) . ' (Artículo: ' . get_the_title() . ')' );
+						$pe_wa_mensaje = trim( pe_tema_t( pe_ajuste( 'whatsapp_mensaje' ) ) . ' (' . pe_tema_t( 'Artículo:' ) . ' ' . get_the_title() . ')' );
 						$pe_wa_url     = 'https://wa.me/' . $pe_wa_numero . '?text=' . rawurlencode( $pe_wa_mensaje );
 						?>
-						<a class="pe-articulo__boton pe-articulo__boton--secundario" href="<?php echo esc_url( $pe_wa_url ); ?>" target="_blank" rel="noopener">WhatsApp directo</a>
+						<a class="pe-articulo__boton pe-articulo__boton--secundario" href="<?php echo esc_url( $pe_wa_url ); ?>" target="_blank" rel="noopener"><?php echo esc_html( pe_tema_t( 'WhatsApp directo' ) ); ?></a>
 					<?php endif; ?>
 				</div>
 			</aside>
 
 			<a class="pe-articulo__volver" href="<?php echo esc_url( $pe_url_blog ); ?>">
 				<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-				Volver al blog
+				<?php echo esc_html( pe_tema_t( 'Volver al blog' ) ); ?>
 			</a>
 
 		</article>

@@ -1,7 +1,7 @@
 /*
 Theme Name: PlayaEscapes
 Description: Tema de PlayaEscapes. La funcionalidad vive en el plugin PlayaEscapes Core.
-Version: 0.12.0
+Version: 0.13.0
 Text Domain: playaescapes-theme
 */
 
@@ -719,9 +719,18 @@ button.pe-boton {
 }
 
 .pe-redes a {
+	display: inline-flex;
 	color: #005fc0; /* Color de los íconos en el diseño */
-	font-weight: 700;
 	text-decoration: none;
+}
+
+.pe-redes svg {
+	width: 44px;
+	height: 44px;
+}
+
+.pe-redes a:hover {
+	opacity: 0.8;
 }
 
 /* Formulario de consultas */

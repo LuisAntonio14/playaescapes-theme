@@ -47,6 +47,26 @@ function pe_tema_estilos() {
 }
 add_action( 'wp_enqueue_scripts', 'pe_tema_estilos' );
 
+// Íconos SVG del diseño (assets/img/iconos/). El color se controla desde el CSS.
+function pe_tema_icono( $nombre, $clase = '' ) {
+	$archivo = get_template_directory() . '/assets/img/iconos/' . sanitize_file_name( $nombre ) . '.svg';
+	if ( ! file_exists( $archivo ) ) {
+		return '';
+	}
+	$svg = file_get_contents( $archivo );
+	// Cambia los colores fijos por el color del texto (currentColor).
+	$svg = preg_replace( '/fill="(?!none)[^"]*"/', 'fill="currentColor"', $svg );
+	// Lo oculta a lectores de pantalla (el enlace lleva su propia etiqueta).
+	$svg = preg_replace( '/<svg /', '<svg aria-hidden="true" focusable="false" class="' . esc_attr( $clase ) . '" ', $svg, 1 );
+	return $svg;
+}
+
+// Textos fijos traducibles (Languages > Translations). Vienen del plugin PlayaEscapes Core.
+// Si el plugin no está activo, se muestra el texto en español.
+function pe_tema_t( $texto ) {
+	return function_exists( 'pe_t' ) ? pe_t( $texto ) : $texto;
+}
+
 // Textos de portada editables (vienen del plugin PlayaEscapes Core).
 // Si el plugin no está activo o el campo está vacío, se usa el texto del diseño.
 function pe_tema_portada( $campo, $defecto, $post_id = 0 ) {
