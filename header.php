@@ -14,6 +14,21 @@
 <?php wp_body_open(); ?>
 
 <header class="pe-header">
+	<?php if ( is_front_page() ) : ?>
+		<?php
+		$pe_barra_tel   = function_exists( 'pe_telefono_texto' ) ? pe_telefono_texto() : '';
+		$pe_barra_enlace = function_exists( 'pe_telefono_enlace' ) ? pe_telefono_enlace() : '';
+		?>
+		<div class="pe-header__barra">
+			<span><?php echo esc_html( pe_tema_t( 'Atención personalizada en menos de 24 horas' ) ); ?></span>
+			<?php if ( '' !== $pe_barra_tel && '' !== $pe_barra_enlace ) : ?>
+				<a class="pe-header__barra-tel" href="<?php echo esc_url( $pe_barra_enlace ); ?>">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+					<span><?php echo esc_html( $pe_barra_tel ); ?></span>
+				</a>
+			<?php endif; ?>
+		</div>
+	<?php endif; ?>
 	<div class="pe-header__contenido">
 
 		<a class="pe-header__logo" href="<?php echo esc_url( function_exists( 'pll_home_url' ) ? pll_home_url() : home_url( '/' ) ); ?>" aria-label="<?php echo esc_attr( pe_tema_t( 'Playa Escapes, ir al inicio' ) ); ?>">

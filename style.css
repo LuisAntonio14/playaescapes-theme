@@ -1,7 +1,7 @@
 /*
 Theme Name: PlayaEscapes
 Description: Tema de PlayaEscapes. La funcionalidad vive en el plugin PlayaEscapes Core.
-Version: 0.17.0
+Version: 0.19.0
 Text Domain: playaescapes-theme
 */
 
@@ -1677,4 +1677,299 @@ html.pe-ventana-abierta {
 	outline: 2px solid #1f4e89;
 	outline-offset: 2px;
 	border-radius: 4px;
+}
+/* ===== Formulario de reserva en dos secciones (paso 2, basado en el prototipo) ===== */
+.pe-seccion {
+	margin: 0 0 28px;
+	padding: 0;
+	border: 0;
+	min-width: 0;
+}
+.pe-seccion__titulo {
+	width: 100%;
+	margin-bottom: 16px;
+	padding: 0 0 10px;
+	border-bottom: 1px solid #d5dde8;
+	font-family: 'Inter', sans-serif;
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: #1b1e21;
+}
+.pe-seccion__campos {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 4px 16px;
+}
+.pe-seccion__campos > p {
+	margin: 0;
+	min-width: 0;
+}
+.pe-seccion--reserva .pe-seccion__campos > p:first-child {
+	grid-column: 1 / -1;
+}
+@media (max-width: 600px) {
+	.pe-seccion__campos {
+		grid-template-columns: 1fr;
+	}
+}
+/* =====================================================================
+   INICIO (diseño "Ofertas" de Marketing) – Paso H1
+   Barra superior, encabezado sobre la foto, portada, "Agencia certificada" y sellos.
+   ===================================================================== */
+
+/* ---- Barra superior (solo en Inicio) ---- */
+.pe-header__barra {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 30px;
+	padding: 10px 32px;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+	color: #fff;
+	font-size: 16px;
+	line-height: 26px;
+}
+.pe-header__barra-tel {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	color: #fff;
+	font-weight: 600;
+	text-decoration: none;
+}
+.pe-header__barra-tel svg {
+	width: 17px;
+	height: 17px;
+	fill: currentColor;
+}
+
+/* ---- Encabezado transparente sobre la foto (solo en Inicio) ---- */
+.home .pe-header {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	z-index: 20;
+	background: transparent;
+	border-bottom: 0;
+	box-shadow: none;
+}
+.admin-bar.home .pe-header {
+	top: 32px;
+}
+.home .pe-header__logo img {
+	filter: brightness(0) invert(1);
+}
+.home .pe-header__telefono {
+	display: none; /* En Inicio el teléfono va en la barra superior. */
+}
+.home .pe-header .pe-idiomas {
+	color: #fff;
+}
+.home .pe-header .pe-boton {
+	background: #fff;
+	color: #003873;
+}
+.home .pe-header__boton-menu span {
+	background: #fff;
+}
+@media (min-width: 961px) {
+	.home .pe-header .pe-menu a {
+		color: #fff;
+	}
+}
+
+/* ---- Portada ---- */
+.pe-hero {
+	box-sizing: border-box;
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: min(100vh, 1104px);
+	padding: 170px 16px 240px;
+	background-color: #003873;
+	background-position: center;
+	background-size: cover;
+	color: #fff;
+	text-align: center;
+}
+.pe-hero__contenido {
+	max-width: 1280px;
+}
+.pe-hero__titulo {
+	margin: 0;
+	font-family: 'Lato', sans-serif;
+	font-size: 64px;
+	font-weight: 900;
+	line-height: 75px;
+	color: #fff;
+}
+.pe-hero__titulo em {
+	font-family: 'Playfair Display', serif;
+	font-style: italic;
+	font-weight: 600;
+}
+.pe-hero__subtitulo {
+	margin: 18px 0 0;
+	font-family: 'Lato', sans-serif;
+	font-size: 28px;
+	line-height: 36px;
+}
+.pe-hero__boton {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	margin-top: 28px;
+	padding: 16px 25px;
+	border-radius: 30px;
+	background: #fff;
+	color: #004387;
+	font-family: 'Lato', sans-serif;
+	font-size: 18px;
+	font-weight: 700;
+	letter-spacing: 0.33px;
+	text-decoration: none;
+}
+.pe-hero__boton:hover,
+.pe-hero__boton:focus-visible {
+	background: #eaf0f8;
+}
+
+/* ---- "Agencia certificada por" ---- */
+.pe-hero__certificado {
+	box-sizing: border-box;
+	position: absolute;
+	left: 68px;
+	bottom: 0;
+	display: inline-flex;
+	align-items: center;
+	gap: 14px;
+	padding: 22px 26px 26px;
+	border-radius: 24px 24px 0 0;
+	background: #003873;
+	color: #fff;
+	font-family: 'Inter', sans-serif;
+	font-size: 16.8px;
+	font-weight: 500;
+	text-decoration: none;
+}
+.pe-hero__certificado img {
+	display: block;
+	width: auto;
+	height: 28px;
+}
+a.pe-hero__certificado:hover,
+a.pe-hero__certificado:focus-visible {
+	background: #004387;
+}
+
+/* ---- Franja de sellos ---- */
+.pe-sellos {
+	background: #fff;
+	border-top: 1px solid #d9dfe6;
+	border-bottom: 1px solid #d9dfe6;
+}
+.pe-sellos__lista {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 16px 120px;
+	max-width: 1280px;
+	margin: 0 auto;
+	padding: 37px 16px;
+	list-style: none;
+}
+.pe-sello {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	max-width: 280px;
+}
+.pe-sello__icono {
+	display: flex;
+	flex: 0 0 56px;
+	align-items: center;
+	justify-content: center;
+	width: 56px;
+	height: 56px;
+	border-radius: 50%;
+	background: #003873;
+}
+.pe-sello__texto {
+	font-family: 'Inter', sans-serif;
+	font-size: 15.2px;
+	font-weight: 700;
+	line-height: 19px;
+	letter-spacing: 0.15px;
+	color: #003873;
+}
+
+/* ---- Pantallas medianas y celular ---- */
+@media (max-width: 960px) {
+	.pe-header__barra {
+		justify-content: center;
+		padding: 8px 16px;
+		gap: 16px;
+		font-size: 13px;
+		line-height: 18px;
+		text-align: center;
+	}
+	.pe-hero__titulo {
+		font-size: 44px;
+		line-height: 52px;
+	}
+	.pe-hero__subtitulo {
+		font-size: 22px;
+		line-height: 30px;
+	}
+	.pe-sellos__lista {
+		gap: 16px 40px;
+	}
+}
+@media (max-width: 782px) {
+	.admin-bar.home .pe-header {
+		top: 46px;
+	}
+}
+@media (max-width: 600px) {
+	.admin-bar.home .pe-header {
+		top: 0;
+	}
+	.pe-header__barra span:first-child {
+		display: none; /* En celular solo queda el teléfono. */
+	}
+	.pe-hero {
+		min-height: 92vh;
+		padding: 140px 16px 160px;
+	}
+	.pe-hero__titulo {
+		font-size: 34px;
+		line-height: 42px;
+	}
+	.pe-hero__subtitulo {
+		font-size: 18px;
+		line-height: 26px;
+	}
+	.pe-hero__certificado {
+		left: 16px;
+		right: 16px;
+		justify-content: center;
+		padding: 14px 16px 18px;
+		font-size: 14px;
+	}
+	.pe-hero__certificado img {
+		height: 22px;
+	}
+	.pe-sellos__lista {
+		flex-direction: column;
+		align-items: flex-start;
+		max-width: 320px;
+		padding: 28px 24px;
+	}
+	.pe-sello {
+		max-width: none;
+	}
 }
