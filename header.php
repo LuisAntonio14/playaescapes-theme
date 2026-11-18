@@ -34,6 +34,24 @@
 
 		<div class="pe-header__acciones">
 			<?php
+			// Selector de idioma PROVISIONAL (diseño por confirmar con Marketing).
+			if ( function_exists( 'pll_the_languages' ) ) :
+				$pe_idiomas = pll_the_languages( array( 'raw' => 1 ) );
+				if ( ! empty( $pe_idiomas ) && count( $pe_idiomas ) > 1 ) :
+					?>
+					<nav class="pe-idiomas" aria-label="Idioma / Language">
+						<?php foreach ( $pe_idiomas as $pe_idioma ) : ?>
+							<?php if ( ! empty( $pe_idioma['current_lang'] ) ) : ?>
+								<span class="pe-idiomas__actual" aria-current="true"><?php echo esc_html( strtoupper( $pe_idioma['slug'] ) ); ?></span>
+							<?php else : ?>
+								<a class="pe-idiomas__enlace" href="<?php echo esc_url( $pe_idioma['url'] ); ?>" hreflang="<?php echo esc_attr( $pe_idioma['slug'] ); ?>" lang="<?php echo esc_attr( $pe_idioma['slug'] ); ?>" title="<?php echo esc_attr( $pe_idioma['name'] ); ?>"><?php echo esc_html( strtoupper( $pe_idioma['slug'] ) ); ?></a>
+							<?php endif; ?>
+						<?php endforeach; ?>
+					</nav>
+					<?php
+				endif;
+			endif;
+
 			$pe_tel_texto  = function_exists( 'pe_telefono_texto' ) ? pe_telefono_texto() : '';
 			$pe_tel_enlace = function_exists( 'pe_telefono_enlace' ) ? pe_telefono_enlace() : '';
 			if ( '' !== $pe_tel_texto && '' !== $pe_tel_enlace ) :

@@ -1,7 +1,7 @@
 /*
 Theme Name: PlayaEscapes
 Description: Tema de PlayaEscapes. La funcionalidad vive en el plugin PlayaEscapes Core.
-Version: 0.13.0
+Version: 0.14.0
 Text Domain: playaescapes-theme
 */
 
@@ -1397,4 +1397,33 @@ button.pe-boton {
 		font-size: 22px;
 		line-height: 30px;
 	}
+}
+
+/* ===== Selector de idioma (PROVISIONAL, diseño por confirmar) ===== */
+.pe-idiomas {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-family: 'Inter', sans-serif;
+	font-size: 14px;
+	font-weight: 600;
+}
+.pe-idiomas > * + *::before {
+	content: "|";
+	margin-right: 6px;
+	font-weight: 400;
+	opacity: 0.4;
+}
+.pe-idiomas__actual {
+	color: inherit;
+}
+.pe-idiomas__enlace {
+	color: inherit;
+	opacity: 0.55;
+	text-decoration: none;
+}
+.pe-idiomas__enlace:hover,
+.pe-idiomas__enlace:focus-visible {
+	opacity: 1;
+	text-decoration: underline;
 }

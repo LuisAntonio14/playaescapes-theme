@@ -1,5 +1,5 @@
 /**
- * Menú para celular: abre y cierra el menú principal con el botón ☰.
+ * Menú para vista de celular. abre y cierra el menú principal.
  */
 (function () {
 	var boton = document.querySelector('.pe-header__boton-menu');
