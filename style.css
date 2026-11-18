@@ -1,7 +1,7 @@
 /*
 Theme Name: PlayaEscapes
 Description: Tema de PlayaEscapes. La funcionalidad vive en el plugin PlayaEscapes Core.
-Version: 0.14.0
+Version: 0.16.0
 Text Domain: playaescapes-theme
 */
 
@@ -1426,4 +1426,244 @@ button.pe-boton {
 .pe-idiomas__enlace:focus-visible {
 	opacity: 1;
 	text-decoration: underline;
+}
+/* ===== Asterisco en campos obligatorios (formulario de reserva) ===== */
+.pe-formulario:not(.pe-contacto) p:has(> [required]) > label::after {
+	content: " *";
+	color: #c0392b;
+}
+.pe-nota-obligatorios {
+	font-size: 14px;
+	opacity: 0.8;
+}
+
+/* ===== Ventana "Solicita tu reservación" (paso 1, basada en el prototipo de Vercel) ===== */
+html.pe-ventana-abierta {
+	overflow: hidden;
+}
+.pe-ventana {
+	position: fixed;
+	inset: 0;
+	z-index: 10000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 16px;
+	background: rgba(15, 23, 42, 0.6);
+}
+.pe-ventana[hidden] {
+	display: none;
+}
+.pe-ventana__caja {
+	position: relative;
+	width: 100%;
+	max-width: 900px;
+	padding: 40px 32px 32px;
+	background: #fff;
+	border-radius: 20px;
+	box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+.pe-ventana__cerrar {
+	position: absolute;
+	top: 24px;
+	right: 24px;
+	width: 36px;
+	height: 36px;
+	padding: 0;
+	border: 1px solid #d5dde8;
+	border-radius: 50%;
+	background: #f1f4f8;
+	color: #1b1e21;
+	font-size: 22px;
+	line-height: 1;
+	cursor: pointer;
+}
+.pe-ventana__etiqueta {
+	margin: 0 0 4px;
+	font-family: 'Inter', sans-serif;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: #1f4e89;
+}
+.pe-ventana__titulo {
+	margin: 0 0 24px;
+	padding-right: 48px;
+	font-family: 'Playfair Display', serif;
+	font-size: 30px;
+	font-weight: 700;
+	color: #1b1e21;
+}
+.pe-ventana__barra {
+	display: flex;
+	align-items: stretch;
+	background: #eaf0f8;
+	border: 1px solid #d5dde8;
+	border-radius: 14px;
+}
+.pe-ventana__campo {
+	position: relative;
+	display: flex;
+	flex: 1 1 0;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+	padding: 14px 20px;
+	border-right: 1px solid #d0d9e6;
+}
+.pe-ventana__campo--hotel {
+	flex-grow: 1.6;
+}
+.pe-ventana__campo label,
+.pe-ventana__rotulo {
+	font-family: 'Inter', sans-serif;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: #1f4e89;
+}
+.pe-ventana__campo select,
+.pe-ventana__campo input[type="date"],
+.pe-ventana__huespedes-boton {
+	width: 100%;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: #1b1e21;
+	font: inherit;
+	font-size: 16px;
+	text-align: left;
+	cursor: pointer;
+}
+.pe-ventana__continuar {
+	flex: 0 0 auto;
+	padding: 0 32px;
+	border: 0;
+	border-radius: 0 13px 13px 0;
+	background: #1f4e89;
+	color: #fff;
+	font-family: 'Inter', sans-serif;
+	font-size: 17px;
+	font-weight: 700;
+	cursor: pointer;
+}
+.pe-ventana__continuar:hover,
+.pe-ventana__continuar:focus-visible {
+	background: #173d6d;
+}
+.pe-ventana__huespedes {
+	position: absolute;
+	top: calc(100% + 8px);
+	right: 0;
+	z-index: 2;
+	width: 280px;
+	padding: 8px 20px 16px;
+	background: #fff;
+	border: 1px solid #d5dde8;
+	border-radius: 14px;
+	box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+.pe-ventana__huespedes[hidden] {
+	display: none;
+}
+.pe-contador {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 12px 0;
+	border-bottom: 1px solid #e5eaf1;
+}
+.pe-contador__nombre {
+	display: block;
+	font-size: 15px;
+	font-weight: 600;
+}
+.pe-contador__nota {
+	display: block;
+	font-size: 12px;
+	color: #5b6573;
+}
+.pe-contador__controles {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+.pe-contador__controles button {
+	width: 30px;
+	height: 30px;
+	padding: 0;
+	border: 1px solid #d5dde8;
+	border-radius: 50%;
+	background: #f1f4f8;
+	color: #1b1e21;
+	font-size: 16px;
+	line-height: 1;
+	cursor: pointer;
+}
+.pe-contador__controles button:disabled {
+	opacity: 0.4;
+	cursor: default;
+}
+.pe-contador__controles output {
+	min-width: 20px;
+	font-weight: 600;
+	text-align: center;
+}
+.pe-ventana__confirmar {
+	width: 100%;
+	margin-top: 14px;
+	padding: 10px;
+	border: 0;
+	border-radius: 8px;
+	background: #1f4e89;
+	color: #fff;
+	font-weight: 600;
+	cursor: pointer;
+}
+.pe-ventana__sellos {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 8px 16px;
+	margin: 20px 0 0;
+	font-family: 'Inter', sans-serif;
+	font-size: 12px;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: #5b6573;
+}
+@media (max-width: 782px) {
+	.pe-ventana {
+		align-items: flex-end;
+		padding: 0;
+	}
+	.pe-ventana__caja {
+		max-height: 100vh;
+		overflow-y: auto;
+		padding: 32px 20px 24px;
+		border-radius: 20px 20px 0 0;
+	}
+	.pe-ventana__titulo {
+		font-size: 24px;
+	}
+	.pe-ventana__barra {
+		flex-direction: column;
+	}
+	.pe-ventana__campo {
+		border-right: 0;
+		border-bottom: 1px solid #d0d9e6;
+	}
+	.pe-ventana__continuar {
+		padding: 16px;
+		border-radius: 0 0 13px 13px;
+	}
+	.pe-ventana__huespedes {
+		position: static;
+		width: auto;
+		margin-top: 8px;
+		box-shadow: none;
+	}
 }
