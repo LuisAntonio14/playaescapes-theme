@@ -16,6 +16,14 @@ get_header();
 
 $pe_inicio_id = get_queried_object_id();
 
+// Con Polylang, usa la versión de la página en el idioma actual (Inicio o Home).
+if ( function_exists( 'pll_get_post' ) && $pe_inicio_id ) {
+	$pe_traducida = pll_get_post( $pe_inicio_id );
+	if ( $pe_traducida ) {
+		$pe_inicio_id = $pe_traducida;
+	}
+}
+
 // Lee un texto de portada de esta página; si está vacío, usa el del diseño.
 $pe_portada = function ( $campo, $defecto ) use ( $pe_inicio_id ) {
 	return function_exists( 'pe_portada_texto' ) ? pe_portada_texto( $campo, $defecto, $pe_inicio_id ) : $defecto;
