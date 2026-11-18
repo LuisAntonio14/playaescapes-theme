@@ -1,7 +1,7 @@
 /*
 Theme Name: PlayaEscapes
 Description: Tema de PlayaEscapes. La funcionalidad vive en el plugin PlayaEscapes Core.
-Version: 0.16.0
+Version: 0.17.0
 Text Domain: playaescapes-theme
 */
 
@@ -1666,4 +1666,15 @@ html.pe-ventana-abierta {
 		margin-top: 8px;
 		box-shadow: none;
 	}
+}
+
+.pe-ventana__caja:focus {
+	outline: none;
+}
+.pe-ventana__campo select:focus-visible,
+.pe-ventana__campo input:focus-visible,
+.pe-ventana__huespedes-boton:focus-visible {
+	outline: 2px solid #1f4e89;
+	outline-offset: 2px;
+	border-radius: 4px;
 }
