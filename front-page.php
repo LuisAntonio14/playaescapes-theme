@@ -12,6 +12,15 @@
  * - "Agencia certificada": Ajustes > PlayaEscapes (texto y enlace).
  */
 
+// Formato sencillo para textos del Inicio: **negritas** y *cursivas*. Escapa el resto.
+if ( ! function_exists( 'pe_inicio_formato' ) ) {
+	function pe_inicio_formato( $texto ) {
+		$html = esc_html( $texto );
+		$html = preg_replace( '/\*\*(.+?)\*\*/u', '<strong>$1</strong>', $html );
+		return preg_replace( '/\*(.+?)\*/u', '<em>$1</em>', $html );
+	}
+}
+
 get_header();
 
 $pe_inicio_id = get_queried_object_id();

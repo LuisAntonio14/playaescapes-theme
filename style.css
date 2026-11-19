@@ -1,7 +1,7 @@
 /*
 Theme Name: PlayaEscapes
 Description: Tema de PlayaEscapes. La funcionalidad vive en el plugin PlayaEscapes Core.
-Version: 0.19.0
+Version: 0.20.0
 Text Domain: playaescapes-theme
 */
 
@@ -1971,5 +1971,263 @@ a.pe-hero__certificado:focus-visible {
 	}
 	.pe-sello {
 		max-width: none;
+	}
+}
+
+/* =====================================================================
+   INICIO – Paso H2: Sobre nosotros y Nuestros hoteles
+   ===================================================================== */
+
+/* ---- Encabezados de sección (se reutilizan en las siguientes secciones) ---- */
+.pe-seccion-etiqueta {
+	margin: 0 0 8px;
+	font-family: 'Playfair Display', serif;
+	font-size: 24px;
+	font-style: italic;
+	font-weight: 500;
+	line-height: 30px;
+	text-align: center;
+	color: #003873;
+}
+.pe-seccion-titulo {
+	max-width: 1002px;
+	margin: 0 auto;
+	font-family: 'Lato', sans-serif;
+	font-size: 52px;
+	font-weight: 400;
+	line-height: 60px;
+	text-align: center;
+	color: #003873;
+}
+.pe-seccion-titulo strong {
+	font-weight: 900;
+}
+.pe-seccion-titulo em {
+	font-family: 'Playfair Display', serif;
+	font-style: italic;
+	font-weight: 700;
+}
+
+/* ---- Sobre nosotros ---- */
+.pe-nosotros {
+	padding: 120px 16px 100px;
+	text-align: center;
+}
+.pe-nosotros__texto,
+.pe-nosotros__contenido p {
+	max-width: 1002px;
+	margin: 24px auto 0;
+	font-family: 'Lato', sans-serif;
+	font-size: 24px;
+	line-height: 36px;
+	color: #003873;
+}
+.pe-nosotros__contenido h2 {
+	max-width: 1002px;
+	margin: 0 auto;
+	font-family: 'Lato', sans-serif;
+	font-size: 52px;
+	font-weight: 400;
+	line-height: 60px;
+	color: #003873;
+}
+.pe-nosotros__contenido h2 strong {
+	font-weight: 900;
+}
+.pe-nosotros__contenido h2 em {
+	font-family: 'Playfair Display', serif;
+	font-weight: 700;
+}
+
+/* ---- Nuestros hoteles ---- */
+.pe-hoteles {
+	padding: 40px 68px 120px;
+}
+.pe-hoteles__lista {
+	display: flex;
+	flex-direction: column;
+	gap: 88px;
+	max-width: 1784px;
+	margin: 80px auto 0;
+}
+.pe-hotel {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	align-items: center;
+	gap: 40px 96px;
+}
+.pe-hotel:nth-child(even) .pe-hotel__imagen {
+	order: 2; /* Tarjetas alternadas: la foto a la derecha. */
+}
+.pe-hotel__imagen {
+	display: block;
+	overflow: hidden;
+	aspect-ratio: 870 / 614;
+	border-radius: 24px;
+	background: #d9dfe6;
+}
+.pe-hotel__imagen img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+.pe-hotel__info {
+	max-width: 780px;
+	color: #003873;
+}
+.pe-hotel__etiquetas {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.pe-hotel__etiqueta {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 4px 12px;
+	border-radius: 4px;
+	background: #fff;
+	font-family: 'Playfair Display', serif;
+	font-size: 18px;
+	font-style: italic;
+	font-weight: 500;
+	line-height: 19px;
+}
+.pe-hotel__nombre {
+	margin: 12px 0 0;
+	font-family: 'Lato', sans-serif;
+	font-size: 44px;
+	font-weight: 700;
+	line-height: 60px;
+}
+.pe-hotel__nombre a {
+	color: inherit;
+	text-decoration: none;
+}
+.pe-hotel__resumen {
+	margin: 24px 0 0;
+	font-family: 'Lato', sans-serif;
+	font-size: 20px;
+	line-height: 30px;
+}
+.pe-hotel__incluye {
+	margin: 32px 0 0;
+	padding: 0;
+	list-style: none;
+}
+.pe-hotel__incluye li {
+	position: relative;
+	margin-bottom: 18px;
+	padding-left: 29px;
+	font-family: 'Lato', sans-serif;
+	font-size: 20px;
+	line-height: 29px;
+}
+.pe-hotel__incluye li::before {
+	content: "";
+	position: absolute;
+	top: 9.5px;
+	left: 2px;
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: #003873;
+}
+.pe-hotel__pie {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 20px 52px;
+	margin-top: 39px;
+}
+.pe-hotel__precio {
+	margin: 0;
+	font-family: 'Lato', sans-serif;
+	font-size: 44px;
+	line-height: 60px;
+}
+.pe-hotel__precio strong {
+	font-weight: 700;
+}
+.pe-hotel__boton {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 195px;
+	padding: 17px 25px;
+	border-radius: 30px;
+	background: #003873;
+	color: #fff;
+	font-family: 'Lato', sans-serif;
+	font-size: 18px;
+	font-weight: 700;
+	letter-spacing: 0.33px;
+	text-decoration: none;
+}
+.pe-hotel__boton:hover,
+.pe-hotel__boton:focus-visible {
+	background: #004387;
+}
+
+/* ---- Pantallas medianas y celular ---- */
+@media (max-width: 1200px) {
+	.pe-hoteles {
+		padding-left: 32px;
+		padding-right: 32px;
+	}
+	.pe-hotel {
+		gap: 32px 48px;
+	}
+	.pe-hotel__nombre {
+		font-size: 36px;
+		line-height: 44px;
+	}
+	.pe-hotel__precio {
+		font-size: 34px;
+	}
+}
+@media (max-width: 782px) {
+	.pe-seccion-titulo,
+	.pe-nosotros__contenido h2 {
+		font-size: 34px;
+		line-height: 42px;
+	}
+	.pe-nosotros {
+		padding: 72px 16px 56px;
+	}
+	.pe-nosotros__texto,
+	.pe-nosotros__contenido p {
+		font-size: 18px;
+		line-height: 28px;
+	}
+	.pe-hoteles {
+		padding: 24px 16px 72px;
+	}
+	.pe-hoteles__lista {
+		gap: 56px;
+		margin-top: 40px;
+	}
+	.pe-hotel {
+		grid-template-columns: 1fr;
+	}
+	.pe-hotel:nth-child(even) .pe-hotel__imagen {
+		order: 0;
+	}
+	.pe-hotel__nombre {
+		font-size: 30px;
+		line-height: 38px;
+	}
+	.pe-hotel__resumen,
+	.pe-hotel__incluye li {
+		font-size: 17px;
+		line-height: 26px;
+	}
+	.pe-hotel__precio {
+		font-size: 28px;
+		line-height: 36px;
 	}
 }
