@@ -319,6 +319,76 @@ $pe_img_dir = get_template_directory_uri() . '/assets/img/';
 		</section>
 	<?php endif; ?>
 
+	<?php // ===== Cómo funciona (3 pasos). Título de la sección POR CONFIRMAR con Marketing. ===== ?>
+	<section class="pe-pasos">
+		<ol class="pe-pasos__lista">
+			<?php
+			$pe_pasos = array(
+				array( pe_tema_t( 'Solicita tu reservación' ), pe_tema_t( 'Llena el formulario con tus fechas y preferencias. Sin compromisos ni costos extra.' ) ),
+				array( pe_tema_t( 'Te contactamos en 24h' ), pe_tema_t( 'Un especialista en Sandos Hotels te envía opciones personalizadas con disponibilidad real.' ) ),
+				array( pe_tema_t( 'Confirma y disfruta' ), pe_tema_t( 'Reserva con seguridad. Nos encargamos de todo el proceso.' ) ),
+			);
+			foreach ( $pe_pasos as $pe_n => $pe_paso ) :
+				?>
+				<li class="pe-paso">
+					<span class="pe-paso__numero" aria-hidden="true"><?php echo esc_html( $pe_n + 1 ); ?></span>
+					<h3 class="pe-paso__titulo"><?php echo esc_html( $pe_paso[0] ); ?></h3>
+					<p class="pe-paso__texto"><?php echo esc_html( $pe_paso[1] ); ?></p>
+				</li>
+			<?php endforeach; ?>
+		</ol>
+	</section>
+
+	<?php
+	// ===== Contacto =====
+	// Teléfonos, WhatsApp y correo vienen de Ajustes > PlayaEscapes.
+	$pe_c_telefonos = function_exists( 'pe_telefonos_paises' ) ? pe_telefonos_paises() : array();
+	$pe_c_whatsapp  = function_exists( 'pe_ajuste' ) ? pe_ajuste( 'whatsapp_numero' ) : '';
+	$pe_c_correo    = function_exists( 'pe_ajuste' ) ? pe_ajuste( 'correo_contacto' ) : '';
+	$pe_c_wa_url    = '';
+	if ( '' !== $pe_c_whatsapp ) {
+		$pe_c_mensaje = pe_tema_t( pe_ajuste( 'whatsapp_mensaje' ) );
+		$pe_c_wa_url  = 'https://wa.me/' . $pe_c_whatsapp . ( '' !== $pe_c_mensaje ? '?text=' . rawurlencode( $pe_c_mensaje ) : '' );
+	}
+	?>
+	<section class="pe-contacto-inicio" id="contacto">
+		<p class="pe-seccion-etiqueta"><?php echo esc_html( pe_tema_t( 'Contacto' ) ); ?></p>
+		<h2 class="pe-seccion-titulo"><?php echo pe_inicio_formato( pe_tema_t( 'Hablemos de tu *próxima escapada*' ) ); ?></h2>
+		<p class="pe-contacto-inicio__texto"><?php echo esc_html( pe_tema_t( 'Un especialista en Sandos Hotels te responde por el canal que prefieras. Atención personalizada, sin intermediarios.' ) ); ?></p>
+
+		<?php if ( $pe_c_telefonos ) : ?>
+			<ul class="pe-contacto-inicio__telefonos">
+				<?php foreach ( $pe_c_telefonos as $pe_c_tel ) : ?>
+					<li>
+						<span class="pe-contacto-inicio__pais"><?php echo esc_html( pe_tema_t( $pe_c_tel['pais'] ) ); ?></span>
+						<?php if ( '' !== $pe_c_tel['enlace'] ) : ?>
+							<a href="<?php echo esc_url( $pe_c_tel['enlace'] ); ?>"><?php echo esc_html( $pe_c_tel['numero'] ); ?></a>
+						<?php else : ?>
+							<span><?php echo esc_html( $pe_c_tel['numero'] ); ?></span>
+						<?php endif; ?>
+					</li>
+				<?php endforeach; ?>
+			</ul>
+		<?php endif; ?>
+
+		<?php if ( '' !== $pe_c_wa_url || '' !== $pe_c_correo ) : ?>
+			<div class="pe-contacto-inicio__botones">
+				<?php if ( '' !== $pe_c_wa_url ) : ?>
+					<a class="pe-contacto-inicio__boton pe-contacto-inicio__boton--lleno" href="<?php echo esc_url( $pe_c_wa_url ); ?>" target="_blank" rel="noopener">
+						<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 4h16v12H9l-5 4z"/><path stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M8 9h8M8 12.5h5"/></svg>
+						<?php echo esc_html( pe_tema_t( 'Chatea con un especialista' ) ); ?>
+					</a>
+				<?php endif; ?>
+				<?php if ( '' !== $pe_c_correo ) : ?>
+					<a class="pe-contacto-inicio__boton" href="<?php echo esc_url( 'mailto:' . $pe_c_correo ); ?>">
+						<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3 6 9 7 9-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+						<?php echo esc_html( $pe_c_correo ); ?>
+					</a>
+				<?php endif; ?>
+			</div>
+		<?php endif; ?>
+	</section>
+
 </main>
 
 <?php
