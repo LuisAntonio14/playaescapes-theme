@@ -1,7 +1,7 @@
 /*
 Theme Name: PlayaEscapes
 Description: Tema de PlayaEscapes. La funcionalidad vive en el plugin PlayaEscapes Core.
-Version: 0.22.0
+Version: 0.25.0
 Text Domain: playaescapes-theme
 */
 
@@ -2690,4 +2690,30 @@ a.pe-hero__certificado:focus-visible {
 		width: 100%;
 		min-width: 0;
 	}
+}
+/* Botón Reservar: texto corto en celular (Book Now → Book) */
+.pe-boton__corto {
+	display: none;
+}
+@media (max-width: 600px) {
+	.pe-boton__largo {
+		display: none;
+	}
+	.pe-boton__corto {
+		display: inline;
+	}
+}
+/* Inicio en celular: con el menú abierto, el encabezado se vuelve azul sólido */
+@media (max-width: 960px) {
+	.home .pe-header:has(.pe-header__boton-menu[aria-expanded="true"]) {
+		background: #003873;
+	}
+}
+/* Inicio: el encabezado incluye la barra del teléfono, así que su altura es automática.
+   Así el menú de celular se despliega debajo de la fila del logo y no encima. */
+.home .pe-header {
+	height: auto;
+}
+.home .pe-header__contenido {
+	height: var(--pe-alto-header);
 }

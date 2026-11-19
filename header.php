@@ -78,7 +78,14 @@
 			<?php endif; ?>
 
 			<?php $pe_url_reservar = function_exists( 'pe_url_formulario' ) ? pe_url_formulario() : home_url( '/' ); ?>
-			<a class="pe-boton" href="<?php echo esc_url( $pe_url_reservar ); ?>"><?php echo esc_html( pe_tema_t( 'Reservar' ) ); ?></a>
+			<?php
+			$pe_reservar_texto = pe_tema_t( 'Reservar' );
+			$pe_reservar_corto = strtok( $pe_reservar_texto, ' ' ); // En celular, solo la primera palabra (Book Now → Book).
+			?>
+			<a class="pe-boton" href="<?php echo esc_url( $pe_url_reservar ); ?>" aria-label="<?php echo esc_attr( $pe_reservar_texto ); ?>">
+				<span class="pe-boton__largo"><?php echo esc_html( $pe_reservar_texto ); ?></span>
+				<span class="pe-boton__corto" aria-hidden="true"><?php echo esc_html( $pe_reservar_corto ); ?></span>
+			</a>
 		</div>
 
 		<button type="button" class="pe-header__boton-menu" aria-controls="pe-menu-principal" aria-expanded="false" aria-label="<?php echo esc_attr( pe_tema_t( 'Abrir menú' ) ); ?>" data-abrir="<?php echo esc_attr( pe_tema_t( 'Abrir menú' ) ); ?>" data-cerrar="<?php echo esc_attr( pe_tema_t( 'Cerrar menú' ) ); ?>">
