@@ -99,6 +99,101 @@ $pe_img_dir = get_template_directory_uri() . '/assets/img/';
 		</ul>
 	</section>
 
+	<?php
+	// ===== Sobre nosotros =====
+	// Si la página tiene contenido en el editor, se usa ese; si no, el texto del diseño.
+	$pe_contenido = trim( (string) get_post_field( 'post_content', $pe_inicio_id ) );
+	?>
+	<section class="pe-nosotros">
+		<p class="pe-seccion-etiqueta"><?php echo esc_html( pe_tema_t( 'Sobre nosotros' ) ); ?></p>
+		<?php if ( '' !== $pe_contenido ) : ?>
+			<div class="pe-nosotros__contenido"><?php echo apply_filters( 'the_content', $pe_contenido ); // Contenido del editor. ?></div>
+		<?php else : ?>
+			<h2 class="pe-seccion-titulo"><?php echo pe_inicio_formato( pe_tema_t( 'En Playa Escapes somos la única agencia especializada exclusivamente en **Sandos Hotels &** *Resorts en México.*' ) ); ?></h2>
+			<p class="pe-nosotros__texto"><?php echo esc_html( pe_tema_t( 'Conocemos cada propiedad, habitación y detalle que importa, para que elijas con total confianza.' ) ); ?></p>
+		<?php endif; ?>
+	</section>
+
+	<?php
+	// ===== Nuestros hoteles =====
+	// Toma los Hoteles publicados en el idioma actual, en orden alfabético.
+	$pe_hoteles = new WP_Query( array(
+		'post_type'      => 'pe_hotel',
+		'post_status'    => 'publish',
+		'posts_per_page' => 12,
+		'orderby'        => 'title',
+		'order'          => 'ASC',
+		'no_found_rows'  => true,
+	) );
+
+	if ( $pe_hoteles->have_posts() ) :
+		?>
+		<section class="pe-hoteles" id="hoteles">
+			<p class="pe-seccion-etiqueta"><?php echo esc_html( pe_tema_t( 'Nuestros hoteles' ) ); ?></p>
+			<h2 class="pe-seccion-titulo"><?php echo pe_inicio_formato( pe_tema_t( '*Cuatro resorts.* Un solo especialista.' ) ); ?></h2>
+
+			<div class="pe-hoteles__lista">
+				<?php
+				while ( $pe_hoteles->have_posts() ) :
+					$pe_hoteles->the_post();
+					$pe_h_id        = get_the_ID();
+					$pe_h_ubicacion = get_post_meta( $pe_h_id, '_pe_hotel_ubicacion', true );
+					$pe_h_tipos     = array_filter( array_map( 'trim', explode( ',', (string) get_post_meta( $pe_h_id, '_pe_hotel_tipo', true ) ) ) );
+					$pe_h_incluye   = array_filter( array_map( 'trim', preg_split( '/\r\n|\r|\n/', (string) get_post_meta( $pe_h_id, '_pe_hotel_incluye', true ) ) ) );
+					$pe_h_precio    = get_post_meta( $pe_h_id, '_pe_hotel_precio_desde', true );
+					?>
+					<article class="pe-hotel">
+						<a class="pe-hotel__imagen" href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true">
+							<?php if ( has_post_thumbnail() ) : ?>
+								<?php the_post_thumbnail( 'large', array( 'loading' => 'lazy' ) ); ?>
+							<?php endif; ?>
+						</a>
+
+						<div class="pe-hotel__info">
+							<?php if ( '' !== $pe_h_ubicacion || $pe_h_tipos ) : ?>
+								<ul class="pe-hotel__etiquetas">
+									<?php if ( '' !== $pe_h_ubicacion ) : ?>
+										<li class="pe-hotel__etiqueta">
+											<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+											<?php echo esc_html( $pe_h_ubicacion ); ?>
+										</li>
+									<?php endif; ?>
+									<?php foreach ( $pe_h_tipos as $pe_h_tipo ) : ?>
+										<li class="pe-hotel__etiqueta"><?php echo esc_html( $pe_h_tipo ); ?></li>
+									<?php endforeach; ?>
+								</ul>
+							<?php endif; ?>
+
+							<h3 class="pe-hotel__nombre"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
+
+							<?php if ( has_excerpt() ) : ?>
+								<p class="pe-hotel__resumen"><?php echo esc_html( get_the_excerpt() ); ?></p>
+							<?php endif; ?>
+
+							<?php if ( $pe_h_incluye ) : ?>
+								<ul class="pe-hotel__incluye">
+									<?php foreach ( array_slice( $pe_h_incluye, 0, 3 ) as $pe_h_item ) : ?>
+										<li><?php echo esc_html( $pe_h_item ); ?></li>
+									<?php endforeach; ?>
+								</ul>
+							<?php endif; ?>
+
+							<div class="pe-hotel__pie">
+								<?php if ( '' !== (string) $pe_h_precio ) : ?>
+									<p class="pe-hotel__precio"><?php echo esc_html( pe_tema_t( 'Desde' ) ); ?> <strong><?php echo esc_html( '$' . number_format_i18n( (int) $pe_h_precio ) ); ?></strong></p>
+								<?php endif; ?>
+								<a class="pe-hotel__boton" href="<?php the_permalink(); ?>"><?php echo esc_html( pe_tema_t( 'Conocer más' ) ); ?></a>
+							</div>
+						</div>
+					</article>
+					<?php
+				endwhile;
+				wp_reset_postdata();
+				?>
+			</div>
+		</section>
+	<?php endif; ?>
+
 </main>
 
 <?php
