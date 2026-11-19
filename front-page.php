@@ -115,6 +115,131 @@ $pe_img_dir = get_template_directory_uri() . '/assets/img/';
 	</section>
 
 	<?php
+	// ===== Ofertas (carrusel de Hot Escapes vigentes) =====
+	$pe_hoy     = current_time( 'Y-m-d' );
+	$pe_ofertas = new WP_Query( array(
+		'post_type'      => 'hot_escape',
+		'post_status'    => 'publish',
+		'posts_per_page' => 10,
+		'orderby'        => 'date',
+		'order'          => 'DESC',
+		'no_found_rows'  => true,
+		// Misma regla de vigencia que el resto del sitio.
+		'meta_query'     => array(
+			'relation' => 'AND',
+			array(
+				'relation' => 'OR',
+				array( 'key' => '_pe_vigencia_inicio', 'compare' => 'NOT EXISTS' ),
+				array( 'key' => '_pe_vigencia_inicio', 'value' => '', 'compare' => '=' ),
+				array( 'key' => '_pe_vigencia_inicio', 'value' => $pe_hoy, 'compare' => '<=', 'type' => 'DATE' ),
+			),
+			array(
+				'relation' => 'OR',
+				array( 'key' => '_pe_vigencia_fin', 'compare' => 'NOT EXISTS' ),
+				array( 'key' => '_pe_vigencia_fin', 'value' => '', 'compare' => '=' ),
+				array( 'key' => '_pe_vigencia_fin', 'value' => $pe_hoy, 'compare' => '>=', 'type' => 'DATE' ),
+			),
+		),
+	) );
+
+	if ( $pe_ofertas->have_posts() ) :
+		$pe_varias = $pe_ofertas->post_count > 1;
+		?>
+		<section class="pe-ofertas" id="ofertas" aria-label="<?php echo esc_attr( pe_tema_t( 'Oferta limitada' ) ); ?>">
+			<div class="pe-ofertas__pista">
+				<?php
+				while ( $pe_ofertas->have_posts() ) :
+					$pe_ofertas->the_post();
+					$pe_o_id        = get_the_ID();
+					$pe_o_etiqueta  = get_post_meta( $pe_o_id, '_pe_oferta_etiqueta', true );
+					$pe_o_insignia  = get_post_meta( $pe_o_id, '_pe_oferta_insignia', true );
+					$pe_o_subtitulo = get_post_meta( $pe_o_id, '_pe_oferta_subtitulo', true );
+					$pe_o_precio    = (string) get_post_meta( $pe_o_id, '_pe_precio_desde', true );
+					$pe_o_anterior  = (string) get_post_meta( $pe_o_id, '_pe_precio_anterior', true );
+					$pe_o_fin       = get_post_meta( $pe_o_id, '_pe_vigencia_fin', true );
+					$pe_o_hotel     = get_post_meta( $pe_o_id, '_pe_hotel', true );
+					$pe_o_imagen    = has_post_thumbnail() ? get_the_post_thumbnail_url( $pe_o_id, 'full' ) : '';
+					$pe_o_titulo    = get_the_title();
+
+					// "Me interesa la oferta" abre la ventana de reserva con el hotel y la promoción.
+					$pe_o_args = array( 'pe_reserva_promo' => wp_strip_all_tags( str_replace( '*', '', $pe_o_titulo ) ) );
+					if ( '' !== $pe_o_hotel ) {
+						$pe_o_args['pe_reserva_hotel'] = $pe_o_hotel;
+					}
+					$pe_o_url = function_exists( 'pe_url_formulario' )
+						? add_query_arg( array_map( 'rawurlencode', $pe_o_args ), pe_url_formulario() )
+						: home_url( '/' );
+					?>
+					<article class="pe-oferta"<?php echo '' !== $pe_o_imagen ? ' style="background-image:url(\'' . esc_url( $pe_o_imagen ) . '\');"' : ''; ?>>
+						<div class="pe-oferta__contenido">
+							<div class="pe-oferta__cabecera">
+								<p class="pe-oferta__etiqueta"><?php echo esc_html( '' !== $pe_o_etiqueta ? $pe_o_etiqueta : pe_tema_t( 'Oferta limitada' ) ); ?></p>
+								<?php if ( '' !== $pe_o_insignia ) : ?>
+									<span class="pe-oferta__insignia"><?php echo esc_html( $pe_o_insignia ); ?></span>
+								<?php endif; ?>
+							</div>
+
+							<h3 class="pe-oferta__titulo"><?php echo pe_inicio_formato( $pe_o_titulo ); ?></h3>
+
+							<?php if ( '' !== $pe_o_subtitulo ) : ?>
+								<p class="pe-oferta__subtitulo"><?php echo esc_html( $pe_o_subtitulo ); ?></p>
+							<?php endif; ?>
+
+							<?php if ( '' !== $pe_o_precio ) : ?>
+								<div class="pe-oferta__precio">
+									<div>
+										<p class="pe-oferta__rotulo"><?php echo esc_html( pe_tema_t( 'Precio especial' ) ); ?></p>
+										<?php if ( '' !== $pe_o_anterior && (int) $pe_o_anterior > (int) $pe_o_precio ) : ?>
+											<p class="pe-oferta__antes"><s><?php echo esc_html( '$' . number_format_i18n( (int) $pe_o_anterior ) . ' MXN' ); ?></s></p>
+										<?php endif; ?>
+										<p class="pe-oferta__monto"><?php echo esc_html( '$' . number_format_i18n( (int) $pe_o_precio ) ); ?> <span><?php echo esc_html( pe_tema_t( 'MXN por persona / noche' ) ); ?></span></p>
+									</div>
+									<?php if ( '' !== $pe_o_anterior && (int) $pe_o_anterior > (int) $pe_o_precio ) : ?>
+										<p class="pe-oferta__ahorro"><?php echo esc_html( sprintf( pe_tema_t( 'Ahorras %s MXN' ), '$' . number_format_i18n( (int) $pe_o_anterior - (int) $pe_o_precio ) ) ); ?></p>
+									<?php endif; ?>
+								</div>
+							<?php endif; ?>
+
+							<a class="pe-oferta__boton" href="<?php echo esc_url( $pe_o_url ); ?>"><?php echo esc_html( pe_tema_t( 'Me interesa la oferta' ) ); ?></a>
+
+							<?php if ( '' !== $pe_o_fin ) : ?>
+								<p class="pe-oferta__vigencia"><?php echo esc_html( pe_tema_t( 'Válido hasta' ) ); ?> <strong><?php echo esc_html( date_i18n( pe_tema_t( 'j \d\e F \d\e Y' ), strtotime( $pe_o_fin ) ) ); ?></strong></p>
+							<?php endif; ?>
+						</div>
+					</article>
+					<?php
+				endwhile;
+				wp_reset_postdata();
+				?>
+			</div>
+
+			<?php if ( $pe_varias ) : ?>
+				<button type="button" class="pe-ofertas__flecha pe-ofertas__flecha--anterior" data-pe-paso="-1" aria-label="<?php echo esc_attr( pe_tema_t( 'Anterior' ) ); ?>">&lsaquo;</button>
+				<button type="button" class="pe-ofertas__flecha pe-ofertas__flecha--siguiente" data-pe-paso="1" aria-label="<?php echo esc_attr( pe_tema_t( 'Siguiente' ) ); ?>">&rsaquo;</button>
+				<script>
+				(function () {
+					var seccion = document.getElementById('ofertas');
+					var pista = seccion.querySelector('.pe-ofertas__pista');
+					seccion.querySelectorAll('[data-pe-paso]').forEach(function (boton) {
+						boton.addEventListener('click', function () {
+							var paso = +boton.getAttribute('data-pe-paso');
+							var maximo = pista.scrollWidth - pista.clientWidth;
+							if (paso > 0 && pista.scrollLeft >= maximo - 5) {
+								pista.scrollTo({ left: 0, behavior: 'smooth' });
+							} else if (paso < 0 && pista.scrollLeft <= 5) {
+								pista.scrollTo({ left: maximo, behavior: 'smooth' });
+							} else {
+								pista.scrollBy({ left: paso * pista.clientWidth, behavior: 'smooth' });
+							}
+						});
+					});
+				})();
+				</script>
+			<?php endif; ?>
+		</section>
+	<?php endif; ?>
+
+	<?php
 	// ===== Nuestros hoteles =====
 	// Toma los Hoteles publicados en el idioma actual, en orden alfabético.
 	$pe_hoteles = new WP_Query( array(

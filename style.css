@@ -1,7 +1,7 @@
 /*
 Theme Name: PlayaEscapes
 Description: Tema de PlayaEscapes. La funcionalidad vive en el plugin PlayaEscapes Core.
-Version: 0.20.0
+Version: 0.21.0
 Text Domain: playaescapes-theme
 */
 
@@ -2229,5 +2229,253 @@ a.pe-hero__certificado:focus-visible {
 	.pe-hotel__precio {
 		font-size: 28px;
 		line-height: 36px;
+	}
+}
+
+/* =====================================================================
+   INICIO – Paso H3: carrusel de ofertas (Hot Escapes vigentes)
+   ===================================================================== */
+.pe-ofertas {
+	position: relative;
+}
+.pe-ofertas__pista {
+	display: flex;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+}
+.pe-ofertas__pista::-webkit-scrollbar {
+	display: none;
+}
+.pe-oferta {
+	box-sizing: border-box;
+	position: relative;
+	display: flex;
+	flex: 0 0 100%;
+	align-items: center;
+	min-height: 720px;
+	padding: 80px 164px;
+	background-color: #121e27;
+	background-position: center;
+	background-size: cover;
+	scroll-snap-align: start;
+	color: #fff;
+}
+.pe-oferta::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(90deg, rgba(18, 30, 39, 0.88) 0%, rgba(18, 30, 39, 0.55) 40%, rgba(18, 30, 39, 0) 75%);
+}
+.pe-oferta__contenido {
+	position: relative;
+	max-width: 584px;
+}
+.pe-oferta__cabecera {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 16px;
+}
+.pe-oferta__etiqueta {
+	margin: 0;
+	font-family: 'Playfair Display', serif;
+	font-size: 24px;
+	font-style: italic;
+	font-weight: 500;
+	line-height: 30px;
+}
+.pe-oferta__insignia {
+	padding: 4px 8px;
+	border: 1px solid rgba(244, 80, 0, 0.4);
+	border-radius: 5px;
+	background: rgba(208, 40, 0, 0.15);
+	color: #e49000;
+	font-family: 'Lato', sans-serif;
+	font-size: 12.8px;
+	font-weight: 700;
+	line-height: 20px;
+}
+.pe-oferta__insignia::before {
+	content: "🔥 ";
+}
+.pe-oferta__titulo {
+	margin: 12px 0 0;
+	font-family: 'Lato', sans-serif;
+	font-size: 52px;
+	font-weight: 400;
+	line-height: 56px;
+	color: #fff;
+}
+.pe-oferta__titulo em {
+	font-family: 'Playfair Display', serif;
+	font-style: italic;
+	font-weight: 800;
+}
+.pe-oferta__subtitulo {
+	margin: 12px 0 0;
+	font-family: 'Lato', sans-serif;
+	font-size: 20px;
+	line-height: 26px;
+}
+.pe-oferta__precio {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 12px 24px;
+	max-width: 511px;
+	margin-top: 28px;
+	padding: 24px 28px;
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	border-radius: 10px;
+	background: rgba(255, 255, 255, 0.05);
+	box-shadow: 0 1px 0 1px rgba(255, 255, 255, 0.08) inset, 0 24px 60px rgba(0, 0, 0, 0.3);
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+}
+.pe-oferta__precio p {
+	margin: 0;
+}
+.pe-oferta__rotulo {
+	font-family: 'Lato', sans-serif;
+	font-size: 14px;
+	font-weight: 900;
+	line-height: 18px;
+	letter-spacing: 1.98px;
+	text-transform: uppercase;
+	color: #31c1c1;
+}
+.pe-oferta__antes {
+	margin-top: 4px !important;
+	font-family: 'Lato', sans-serif;
+	font-size: 14px;
+	line-height: 20px;
+	color: rgba(255, 255, 255, 0.35);
+}
+.pe-oferta__monto {
+	font-family: 'Lato', sans-serif;
+	font-size: 52px;
+	font-weight: 700;
+	line-height: 72px;
+	text-shadow: 0 0 40px rgba(70, 135, 216, 0.3);
+}
+.pe-oferta__monto span {
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 20px;
+	text-shadow: none;
+}
+.pe-oferta__ahorro {
+	padding: 8px 14px;
+	border: 1px solid rgba(70, 135, 216, 0.25);
+	border-radius: 5px;
+	background: rgba(70, 135, 216, 0.12);
+	color: #f0f4f9;
+	font-family: 'Lato', sans-serif;
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 20px;
+}
+.pe-oferta__boton {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	margin-top: 28px;
+	padding: 17px 25px;
+	border-radius: 30px;
+	background: #fff;
+	color: #003873;
+	font-family: 'Lato', sans-serif;
+	font-size: 18px;
+	font-weight: 700;
+	letter-spacing: 0.33px;
+	text-decoration: none;
+}
+.pe-oferta__boton:hover,
+.pe-oferta__boton:focus-visible {
+	background: #eaf0f8;
+}
+.pe-oferta__vigencia {
+	margin: 16px 0 0;
+	font-family: 'Lato', sans-serif;
+	font-size: 14px;
+	line-height: 20px;
+}
+
+/* Flechas del carrusel */
+.pe-ofertas__flecha {
+	position: absolute;
+	top: 50%;
+	z-index: 2;
+	width: 48px;
+	height: 48px;
+	padding: 0;
+	border: 1px solid rgba(255, 255, 255, 0.3);
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.15);
+	color: #fff;
+	font-size: 30px;
+	line-height: 1;
+	cursor: pointer;
+	transform: translateY(-50%);
+	backdrop-filter: blur(6px);
+}
+.pe-ofertas__flecha:hover,
+.pe-ofertas__flecha:focus-visible {
+	background: rgba(255, 255, 255, 0.3);
+}
+.pe-ofertas__flecha--anterior {
+	left: 40px;
+}
+.pe-ofertas__flecha--siguiente {
+	right: 40px;
+}
+
+/* Pantallas medianas y celular */
+@media (max-width: 1200px) {
+	.pe-oferta {
+		padding: 72px 100px;
+	}
+}
+@media (max-width: 782px) {
+	.pe-oferta {
+		align-items: flex-end;
+		min-height: 640px;
+		padding: 84px 20px 40px;
+	}
+	.pe-oferta::before {
+		background: linear-gradient(0deg, rgba(18, 30, 39, 0.92) 0%, rgba(18, 30, 39, 0.6) 55%, rgba(18, 30, 39, 0.15) 100%);
+	}
+	.pe-oferta__titulo {
+		font-size: 34px;
+		line-height: 40px;
+	}
+	.pe-oferta__subtitulo {
+		font-size: 17px;
+	}
+	.pe-oferta__precio {
+		padding: 18px 20px;
+	}
+	.pe-oferta__monto {
+		font-size: 40px;
+		line-height: 52px;
+	}
+	.pe-oferta__monto span {
+		display: block;
+	}
+	.pe-ofertas__flecha {
+		top: 20px;
+		width: 40px;
+		height: 40px;
+		font-size: 24px;
+		transform: none;
+	}
+	.pe-ofertas__flecha--anterior {
+		left: auto;
+		right: 68px;
+	}
+	.pe-ofertas__flecha--siguiente {
+		right: 20px;
 	}
 }
