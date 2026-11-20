@@ -14,8 +14,8 @@
 <?php wp_body_open(); ?>
 
 <header class="pe-header">
-	<?php if ( is_front_page() ) : ?>
 		<?php
+		// Barra superior en todas las páginas (diseños de Marketing).
 		$pe_barra_tel   = function_exists( 'pe_telefono_texto' ) ? pe_telefono_texto() : '';
 		$pe_barra_enlace = function_exists( 'pe_telefono_enlace' ) ? pe_telefono_enlace() : '';
 		?>
@@ -28,7 +28,6 @@
 				</a>
 			<?php endif; ?>
 		</div>
-	<?php endif; ?>
 	<div class="pe-header__contenido">
 
 		<a class="pe-header__logo" href="<?php echo esc_url( function_exists( 'pll_home_url' ) ? pll_home_url() : home_url( '/' ) ); ?>" aria-label="<?php echo esc_attr( pe_tema_t( 'Playa Escapes, ir al inicio' ) ); ?>">
@@ -79,8 +78,7 @@
 
 			<?php $pe_url_reservar = function_exists( 'pe_url_formulario' ) ? pe_url_formulario() : home_url( '/' ); ?>
 			<?php
-			$pe_reservar_texto = pe_tema_t( 'Reservar' );
-			$pe_reservar_corto = strtok( $pe_reservar_texto, ' ' ); // En celular, solo la primera palabra (Book Now → Book).
+			$pe_reservar_texto = pe_tema_t( 'Reservar ahora' );			$pe_reservar_corto = strtok( $pe_reservar_texto, ' ' ); // En celular, solo la primera palabra (Book Now → Book).
 			?>
 			<a class="pe-boton" href="<?php echo esc_url( $pe_url_reservar ); ?>" aria-label="<?php echo esc_attr( $pe_reservar_texto ); ?>">
 				<span class="pe-boton__largo"><?php echo esc_html( $pe_reservar_texto ); ?></span>

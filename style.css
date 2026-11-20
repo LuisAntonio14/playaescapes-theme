@@ -2804,6 +2804,7 @@ a.pe-hero__certificado:focus-visible {
 	display: -webkit-box;
 	-webkit-box-orient: vertical;
 	-webkit-line-clamp: 3; /* Máximo 3 líneas */
+	line-clamp: 3;
 	overflow: hidden;
 	margin: 0;
 	font-family: 'Lato', sans-serif;
@@ -2826,7 +2827,7 @@ a.pe-hero__certificado:focus-visible {
 	display: -webkit-box;
 	-webkit-box-orient: vertical;
 	-webkit-line-clamp: 2; /* Máximo 2 líneas (propuesta de Carlos: limitar caracteres) */
-	overflow: hidden;
+	line-clamp: 2;	overflow: hidden;
 	margin: 12px 0 0;
 	font-family: 'Inter', sans-serif;
 	font-size: 16px;
@@ -3375,4 +3376,70 @@ button.pe-hero__certificado:focus-visible {
 html {
 	scrollbar-width: thin;
 	scrollbar-color: #a9b6c7 transparent;
+}
+
+/* =====================================================================
+   ENCABEZADO EN TODAS LAS PÁGINAS (diseños nuevos de Marketing) – PROPUESTA
+   ===================================================================== */
+:root {
+	--pe-alto-barra: 47px; /* Barra superior: atención personalizada + teléfono */
+}
+
+/* La altura incluye la barra; la fila del logo conserva sus 80 px. */
+.pe-header {
+	height: auto;
+}
+.pe-header__contenido {
+	height: var(--pe-alto-header);
+}
+
+/* Barra superior en azul sobre blanco (en el Inicio sigue en blanco sobre la foto). */
+.pe-header__barra {
+	color: var(--pe-azul-texto);
+	border-bottom-color: rgba(188, 197, 209, 0.5);
+}
+.pe-header__barra-tel {
+	color: var(--pe-azul-texto);
+}
+.home .pe-header__barra,
+.home .pe-header__barra-tel {
+	color: #fff;
+}
+.home .pe-header__barra {
+	border-bottom-color: rgba(255, 255, 255, 0.3);
+}
+
+/* El teléfono ya está en la barra superior. */
+.pe-header__telefono {
+	display: none;
+}
+
+/* Computadora: logo a la izquierda; menú y botón a la derecha. */
+@media (min-width: 961px) {
+	.pe-header__contenido {
+		grid-template-columns: auto 1fr auto;
+		padding: 0 68px;
+	}
+	.pe-header__menu {
+		justify-self: end;
+	}
+	.pe-menu {
+		gap: 60px;
+	}
+	.pe-header__logo img {
+		width: 269px;
+		height: 45px;
+	}
+}
+
+/* El índice del artículo y los saltos a cada sección consideran la barra. */
+.pe-art__indice {
+	top: calc(var(--pe-alto-header) + var(--pe-alto-barra) + 24px);
+}
+.admin-bar .pe-art__indice {
+	top: calc(var(--pe-alto-header) + var(--pe-alto-barra) + 56px);
+}
+.pe-art__texto,
+.pe-art__contenido h2 {
+	scroll-margin-top: calc(var(--pe-alto-header) + var(--pe-alto-barra) + 32px);
 }
