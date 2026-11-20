@@ -1,7 +1,7 @@
 /*
 Theme Name: PlayaEscapes
 Description: Tema de PlayaEscapes. La funcionalidad vive en el plugin PlayaEscapes Core.
-Version: 0.25.0
+Version: 0.26.0
 Text Domain: playaescapes-theme
 */
 
@@ -2716,4 +2716,519 @@ a.pe-hero__certificado:focus-visible {
 }
 .home .pe-header__contenido {
 	height: var(--pe-alto-header);
+}
+/* =====================================================================
+   BLOG – Diseño nuevo de Marketing (Carlos)
+   B1: listado en cuadrícula. B2: artículo con índice.
+   ===================================================================== */
+
+/* ---- B1: listado ---- */
+.pe-blog2 {
+	padding: 56px 68px 48px;
+}
+.pe-blog2__lista {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 40px;
+	max-width: 1784px;
+	margin: 0 auto;
+}
+.pe-post {
+	position: relative;
+	display: flex;
+	align-items: flex-end;
+	overflow: hidden;
+	aspect-ratio: 568 / 676;
+	border-radius: 24px;
+	background: #003873; /* Se ve si el artículo no tiene imagen destacada */
+	color: #fff;
+}
+.pe-post__imagen {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+.pe-post::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 62%;
+	background: linear-gradient(0deg, rgba(7, 23, 40, 0.9) 0%, rgba(7, 23, 40, 0) 100%);
+}
+.pe-post__categoria,
+.pe-art__categorias li {
+	padding: 14px 22px;
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	border-radius: 10px;
+	background: rgba(4, 4, 4, 0.55);
+	box-shadow: 0 1px 0 1px rgba(255, 255, 255, 0.08) inset, 0 24px 60px rgba(0, 0, 0, 0.3);
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+	color: #92c1fd;
+	font-family: 'Lato', sans-serif;
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 17px;
+	letter-spacing: 1.25px;
+	text-transform: uppercase;
+}
+.pe-post__categoria {
+	position: absolute;
+	top: 36px;
+	right: 36px;
+	z-index: 2;
+	margin: 0;
+}
+.pe-post__contenido {
+	position: relative;
+	z-index: 1;
+	width: 100%;
+	padding: 0 36px 40px;
+	box-sizing: border-box;
+}
+.pe-post__fecha,
+.pe-art__fecha {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0 0 12px;
+	font-family: 'Inter', sans-serif;
+	font-size: 14px;
+	line-height: 18px;
+}
+.pe-post__titulo {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3; /* Máximo 3 líneas */
+	overflow: hidden;
+	margin: 0;
+	font-family: 'Lato', sans-serif;
+	font-size: 32px;
+	font-weight: 700;
+	line-height: 38px;
+}
+.pe-post__titulo a {
+	color: inherit;
+	text-decoration: none;
+}
+/* Toda la tarjeta se puede tocar: el enlace del título la cubre completa. */
+.pe-post__titulo a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+}
+.pe-post__resumen {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2; /* Máximo 2 líneas (propuesta de Carlos: limitar caracteres) */
+	overflow: hidden;
+	margin: 12px 0 0;
+	font-family: 'Inter', sans-serif;
+	font-size: 16px;
+	line-height: 24px;
+}
+.pe-post__boton {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	margin-top: 28px;
+	color: #fff;
+	font-family: 'Lato', sans-serif;
+	font-size: 18px;
+	font-weight: 700;
+	letter-spacing: 0.33px;
+	text-decoration: none;
+}
+.pe-post:hover .pe-post__boton {
+	text-decoration: underline;
+}
+.pe-blog2 .nav-links {
+	display: flex;
+	justify-content: center;
+	gap: 16px;
+	margin-top: 40px;
+}
+.pe-blog2 .nav-links a,
+.pe-blog2 .nav-links span {
+	color: #003873;
+	font-weight: 700;
+	text-decoration: none;
+}
+.pe-blog2__vacio {
+	max-width: 1784px;
+	margin: 0 auto;
+	color: #003873;
+	font-size: 20px;
+}
+
+/* ---- B2: artículo ---- */
+.pe-art__portada {
+	position: relative;
+	display: flex;
+	align-items: flex-end;
+	height: 80vh;
+	min-height: 520px;
+	max-height: 968px;
+	overflow: hidden;
+	background: #003873;
+	color: #fff;
+}
+.pe-art__imagen {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+.pe-art__portada::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 45%;
+	background: linear-gradient(0deg, rgba(7, 23, 40, 0.9) 0%, rgba(7, 23, 40, 0) 100%);
+}
+.pe-art__portada-textos {
+	position: relative;
+	z-index: 1;
+	width: 100%;
+	max-width: 1564px;
+	margin: 0 auto;
+	padding: 0 68px 72px;
+	box-sizing: border-box;
+}
+.pe-art__categorias {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin: 0 0 16px;
+	padding: 0;
+	list-style: none;
+}
+.pe-art__titulo {
+	max-width: 863px;
+	margin: 0 0 20px;
+	font-family: 'Lato', sans-serif;
+	font-size: 64px;
+	font-weight: 400;
+	line-height: 72px;
+	color: #fff;
+}
+.pe-art__titulo strong {
+	font-weight: 900;
+}
+.pe-art__fecha {
+	font-size: 18px;
+}
+
+.pe-art__cuerpo {
+	display: grid;
+	grid-template-columns: 274px minmax(0, 952px);
+	justify-content: center;
+	gap: 120px;
+	max-width: 1564px;
+	margin: 0 auto;
+	padding: 84px 68px 120px;
+	box-sizing: border-box;
+}
+
+/* Índice */
+.pe-art__indice {
+	align-self: start;
+	position: sticky;
+	top: calc(var(--pe-alto-header) + 24px);
+}
+.admin-bar .pe-art__indice {
+	top: calc(var(--pe-alto-header) + 56px);
+}
+.pe-art__indice ol {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.pe-art__indice a {
+	display: block;
+	padding: 14px 19px;
+	color: #344050;
+	font-family: 'Lato', sans-serif;
+	font-size: 20px;
+	line-height: 24px;
+	text-decoration: none;
+}
+.pe-art__indice a:hover {
+	text-decoration: underline;
+}
+.pe-art__indice a.pe-activo {
+	background: rgba(235, 241, 248, 0.85);
+	font-weight: 700;
+}
+
+/* Texto del artículo */
+.pe-art__texto,
+.pe-art__contenido h2 {
+	scroll-margin-top: calc(var(--pe-alto-header) + 32px);
+}
+.pe-art__titulo-texto {
+	margin: 0 0 32px;
+	font-family: 'Lato', sans-serif;
+	font-size: 52px;
+	font-weight: 900;
+	line-height: 60px;
+	color: #003873;
+}
+.pe-art__contenido {
+	color: #003873;
+	font-family: 'Lato', sans-serif;
+	font-size: 20px;
+	line-height: 30px;
+}
+.pe-art__contenido > * {
+	margin-top: 0;
+	margin-bottom: 30px;
+}
+.pe-art__contenido h2 {
+	margin: 64px 0 32px;
+	font-size: 52px;
+	font-weight: 900;
+	line-height: 60px;
+	color: #003873;
+}
+.pe-art__contenido h3 {
+	margin: 40px 0 20px;
+	font-size: 28px;
+	font-weight: 900;
+	line-height: 34px;
+	color: #003873;
+}
+.pe-art__contenido strong {
+	font-weight: 900;
+}
+.pe-art__contenido a {
+	color: inherit;
+	text-decoration: underline;
+}
+.pe-art__contenido img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+.pe-art__contenido figure {
+	margin-left: 0;
+	margin-right: 0;
+}
+.pe-art__contenido hr,
+.pe-art__contenido .wp-block-separator {
+	margin: 64px 0;
+	border: 0;
+	border-top: 1px solid #d1d1d1;
+	opacity: 1;
+}
+.pe-art__contenido ul,
+.pe-art__contenido ol {
+	padding-left: 24px;
+}
+.pe-art__contenido li {
+	margin-bottom: 12px;
+}
+
+/* Tablas (ejemplo: "Dónde ver a la Catrina"): tarjeta blanca con líneas entre filas */
+.pe-art__contenido .wp-block-table,
+.pe-art__contenido > table {
+	padding: 40px;
+	border-radius: 24px;
+	background: #fff;
+	box-sizing: border-box;
+	overflow-x: auto;
+}
+.pe-art__contenido table {
+	width: 100%;
+	border-collapse: collapse;
+}
+.pe-art__contenido th,
+.pe-art__contenido td {
+	padding: 20px 24px 20px 0;
+	border: 0;
+	border-bottom: 1px solid #e3e3e3;
+	text-align: left;
+	vertical-align: top;
+}
+.pe-art__contenido thead th,
+.pe-art__contenido tr:first-child td {
+	font-weight: 900;
+}
+.pe-art__contenido tr:last-child td {
+	border-bottom: 0;
+}
+
+/* Recuadro de reserva (se conserva, POR CONFIRMAR) */
+.pe-art__cta {
+	margin-top: 64px;
+	padding: 40px;
+	border-radius: 24px;
+	background: #fff;
+	color: #003873;
+}
+.pe-art__cta-previo {
+	margin: 0 0 8px;
+	font-family: 'Inter', sans-serif;
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 1.98px;
+	text-transform: uppercase;
+}
+.pe-art__cta-titulo {
+	margin: 0;
+	font-family: 'Lato', sans-serif;
+	font-size: 32px;
+	font-weight: 900;
+	line-height: 40px;
+}
+.pe-art__cta-texto {
+	margin: 8px 0 0;
+	font-size: 18px;
+	line-height: 28px;
+}
+.pe-art__cta-botones {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+	margin-top: 24px;
+}
+.pe-art__boton-secundario {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	height: 50px;
+	padding: 10px 25px;
+	box-sizing: border-box;
+	border: 1px solid #003873;
+	border-radius: 30px;
+	color: #003873;
+	font-family: 'Lato', sans-serif;
+	font-size: 18px;
+	font-weight: 700;
+	text-decoration: none;
+}
+.pe-art__boton-secundario:hover {
+	background: #eaf0f8;
+}
+
+/* ---- Pantallas medianas y celular ---- */
+@media (max-width: 1200px) {
+	.pe-blog2 {
+		padding: 40px 32px;
+	}
+	.pe-blog2__lista {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 24px;
+	}
+	.pe-art__cuerpo {
+		grid-template-columns: 220px minmax(0, 1fr);
+		gap: 48px;
+		padding: 64px 32px 96px;
+	}
+	.pe-art__portada-textos {
+		padding: 0 32px 56px;
+	}
+	.pe-art__titulo {
+		font-size: 48px;
+		line-height: 56px;
+	}
+	.pe-art__indice a {
+		padding: 10px 14px;
+		font-size: 16px;
+		line-height: 20px;
+	}
+}
+@media (max-width: 960px) {
+	.pe-art__cuerpo {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	/* En pantallas angostas el índice va arriba del texto, sin quedarse fijo. */
+	.pe-art__indice {
+		position: static;
+		padding: 16px;
+		border-radius: 16px;
+		background: #fff;
+	}
+}
+@media (max-width: 782px) {
+	.pe-blog2 {
+		padding: 24px 16px;
+	}
+	.pe-blog2__lista {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.pe-post {
+		aspect-ratio: auto;
+		min-height: 480px;
+	}
+	.pe-post__categoria {
+		top: 20px;
+		right: 20px;
+		padding: 10px 14px;
+		font-size: 13px;
+	}
+	.pe-post__contenido {
+		padding: 0 24px 28px;
+	}
+	.pe-post__titulo {
+		font-size: 26px;
+		line-height: 32px;
+	}
+	.pe-art__portada {
+		height: auto;
+		min-height: 440px;
+	}
+	.pe-art__portada-textos {
+		padding: 140px 16px 32px;
+	}
+	.pe-art__categorias li {
+		padding: 8px 14px;
+		font-size: 13px;
+	}
+	.pe-art__titulo {
+		font-size: 34px;
+		line-height: 42px;
+	}
+	.pe-art__fecha {
+		font-size: 15px;
+	}
+	.pe-art__cuerpo {
+		gap: 32px;
+		padding: 32px 16px 64px;
+	}
+	.pe-art__titulo-texto,
+	.pe-art__contenido h2 {
+		font-size: 32px;
+		line-height: 40px;
+	}
+	.pe-art__contenido {
+		font-size: 18px;
+		line-height: 28px;
+	}
+	.pe-art__contenido h2 {
+		margin-top: 48px;
+	}
+	.pe-art__contenido hr,
+	.pe-art__contenido .wp-block-separator {
+		margin: 48px 0;
+	}
+	.pe-art__contenido .wp-block-table,
+	.pe-art__contenido > table {
+		padding: 20px;
+	}
+	.pe-art__cta {
+		padding: 24px;
+	}
+	.pe-art__cta-titulo {
+		font-size: 24px;
+		line-height: 32px;
+	}
 }
