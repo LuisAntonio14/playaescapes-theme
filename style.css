@@ -1,7 +1,7 @@
 /*
 Theme Name: PlayaEscapes
 Description: Tema de PlayaEscapes. La funcionalidad vive en el plugin PlayaEscapes Core.
-Version: 0.26.0
+Version: 0.28.0
 Text Domain: playaescapes-theme
 */
 
@@ -3231,4 +3231,148 @@ a.pe-hero__certificado:focus-visible {
 		font-size: 24px;
 		line-height: 32px;
 	}
+}
+/* ===== Sello "Agencia certificada" como botón y su ventana emergente (TEMPORAL) ===== */
+button.pe-hero__certificado {
+	border: 0;
+	cursor: pointer;
+	line-height: inherit;
+}
+button.pe-hero__certificado:hover,
+button.pe-hero__certificado:focus-visible {
+	background: #004387;
+}
+.pe-cert {
+	position: fixed;
+	inset: 0;
+	z-index: 10001;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 16px;
+	background: rgba(15, 23, 42, 0.6);
+}
+.pe-cert[hidden] {
+	display: none;
+}
+.pe-cert__caja {
+	position: relative;
+	width: 100%;
+	max-width: 560px;
+	overflow: hidden;
+	border-radius: 20px;
+	background: #fff;
+	box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+.pe-cert__caja:focus {
+	outline: none;
+}
+.pe-cert__cerrar {
+	position: absolute;
+	top: 16px;
+	right: 16px;
+	width: 36px;
+	height: 36px;
+	padding: 0;
+	border: 1px solid rgba(255, 255, 255, 0.4);
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.15);
+	color: #fff;
+	font-size: 22px;
+	line-height: 1;
+	cursor: pointer;
+}
+.pe-cert__banda {
+	display: flex;
+	justify-content: center;
+	padding: 36px 24px;
+	background: #003873;
+}
+.pe-cert__banda img {
+	display: block;
+	width: auto;
+	height: 44px;
+}
+.pe-cert__cuerpo {
+	padding: 32px 36px 36px;
+	color: #003873;
+	text-align: center;
+}
+.pe-cert__titulo {
+	margin: 0;
+	font-family: 'Lato', sans-serif;
+	font-size: 26px;
+	font-weight: 900;
+	line-height: 32px;
+	color: #003873;
+}
+.pe-cert__mensaje {
+	margin-top: 16px;
+	font-family: 'Lato', sans-serif;
+	font-size: 18px;
+	line-height: 28px;
+}
+.pe-cert__mensaje p {
+	margin: 0 0 12px;
+}
+.pe-cert__botones {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	margin-top: 24px;
+}
+.pe-cert__boton {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 50px;
+	padding: 12px 25px;
+	box-sizing: border-box;
+	border: 1px solid #003873;
+	border-radius: 30px;
+	background: #fff;
+	color: #003873;
+	font-family: 'Lato', sans-serif;
+	font-size: 18px;
+	font-weight: 700;
+	text-decoration: none;
+	cursor: pointer;
+}
+.pe-cert__boton--principal {
+	background: #003873;
+	color: #fff;
+}
+.pe-cert__boton:hover,
+.pe-cert__boton:focus-visible {
+	background: #eaf0f8;
+}
+.pe-cert__boton--principal:hover,
+.pe-cert__boton--principal:focus-visible {
+	background: #004387;
+}
+@media (max-width: 600px) {
+	.pe-cert {
+		align-items: flex-end;
+		padding: 0;
+	}
+	.pe-cert__caja {
+		border-radius: 20px 20px 0 0;
+	}
+	.pe-cert__cuerpo {
+		padding: 24px 20px 28px;
+	}
+	.pe-cert__titulo {
+		font-size: 22px;
+		line-height: 28px;
+	}
+	.pe-cert__mensaje {
+		font-size: 16px;
+		line-height: 24px;
+	}
+}
+
+/* Barra de desplazamiento delgada con los colores del sitio */
+html {
+	scrollbar-width: thin;
+	scrollbar-color: #a9b6c7 transparent;
 }

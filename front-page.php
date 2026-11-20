@@ -71,14 +71,11 @@ $pe_img_dir = get_template_directory_uri() . '/assets/img/';
 			<a class="pe-hero__boton" href="<?php echo esc_url( $pe_boton_url ); ?>"><?php echo esc_html( $pe_boton_texto ); ?></a>
 		</div>
 
-		<?php if ( '' !== $pe_cert_url ) : ?>
-			<a class="pe-hero__certificado" href="<?php echo esc_url( $pe_cert_url ); ?>" target="_blank" rel="noopener">
-		<?php else : ?>
-			<div class="pe-hero__certificado">
-		<?php endif; ?>
-				<span><?php echo esc_html( $pe_cert_texto ); ?></span>
-				<img src="<?php echo esc_url( $pe_img_dir . 'logo-sandos-blanco.png' ); ?>" alt="Sandos Hotels &amp; Resorts" width="100" height="28">
-		<?php echo '' !== $pe_cert_url ? '</a>' : '</div>'; ?>
+		<?php // Abre la ventana "Agencia certificada" (contenido editable en Ajustes > PlayaEscapes). ?>
+		<button type="button" class="pe-hero__certificado" data-pe-certificado aria-haspopup="dialog">
+			<span><?php echo esc_html( $pe_cert_texto ); ?></span>
+			<img src="<?php echo esc_url( $pe_img_dir . 'logo-sandos-blanco.png' ); ?>" alt="Sandos Hotels &amp; Resorts" width="100" height="28">
+		</button>
 	</section>
 
 	<section class="pe-sellos" aria-label="<?php echo esc_attr( pe_tema_t( 'Especialistas en Sandos Hotels & Resorts' ) ); ?>">
