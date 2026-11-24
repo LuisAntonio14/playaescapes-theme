@@ -1,7 +1,7 @@
 /*
 Theme Name: PlayaEscapes
 Description: Tema de PlayaEscapes. La funcionalidad vive en el plugin PlayaEscapes Core.
-Version: 0.28.0
+Version: 0.33.0
 Text Domain: playaescapes-theme
 */
 
@@ -3442,4 +3442,504 @@ html {
 .pe-art__texto,
 .pe-art__contenido h2 {
 	scroll-margin-top: calc(var(--pe-alto-header) + var(--pe-alto-barra) + 32px);
+}
+
+/* =====================================================================
+   SOLICITUD DE RESERVA (paso 2) con el estilo del prototipo de Vercel
+   ===================================================================== */
+
+/* Título y subtítulo de la página, centrados. */
+.pe-pagina:has(.pe-formulario:not(.pe-contacto)) .pe-pagina__encabezado {
+	text-align: center;
+}
+.pe-pagina:has(.pe-formulario:not(.pe-contacto)) .pe-pagina__titulo {
+	font-family: 'Playfair Display', Georgia, serif;
+	font-size: 48px;
+	line-height: 56px;
+	color: #222f3f;
+}
+.pe-pagina:has(.pe-formulario:not(.pe-contacto)) .pe-pagina__subtitulo {
+	max-width: 560px;
+	margin: 16px auto 0;
+	font-family: 'Inter', sans-serif;
+	font-size: 16px;
+	line-height: 26px;
+	color: #5b6573;
+}
+
+/* Tarjeta blanca centrada. */
+.pe-formulario:not(.pe-contacto) {
+	display: block;
+	max-width: 576px;
+	margin: 0 auto;
+	padding: 32px;
+	box-sizing: border-box;
+	border: 1px solid #dfe5ec;
+	border-radius: 16px;
+	background: #fff;
+}
+
+/* Etiquetas pequeñas y discretas. */
+.pe-formulario:not(.pe-contacto) label {
+	margin-bottom: 6px;
+	color: #5b6573;
+	font-family: 'Inter', sans-serif;
+	font-size: 13px;
+	font-weight: 500;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+/* Campos. */
+.pe-formulario:not(.pe-contacto) input,
+.pe-formulario:not(.pe-contacto) select {
+	height: 52px;
+	padding: 0 16px;
+	border: 1px solid #d5dde8;
+	border-radius: 8px;
+	color: #1b1e21;
+	font-family: 'Inter', sans-serif;
+	font-size: 15px;
+}
+.pe-formulario:not(.pe-contacto) input:focus,
+.pe-formulario:not(.pe-contacto) select:focus {
+	outline: 2px solid #234e86;
+	outline-offset: 0;
+	border-color: transparent;
+}
+.pe-seccion__campos {
+	gap: 12px;
+}
+
+/* Títulos de sección: más aire entre "reserva" y "contacto". */
+.pe-seccion--contacto {
+	margin-top: 32px;
+}
+
+/* Nota, texto legal y botón. */
+.pe-formulario:not(.pe-contacto) .pe-nota-obligatorios,
+.pe-formulario:not(.pe-contacto) .pe-leyenda-privacidad {
+	margin: 0 0 12px;
+	color: #5b6573;
+	font-family: 'Inter', sans-serif;
+	font-size: 13px;
+	line-height: 20px;
+}
+.pe-formulario:not(.pe-contacto) .pe-leyenda-privacidad a {
+	color: #234e86;
+}
+.pe-formulario:not(.pe-contacto) button[type="submit"] {
+	width: 100%;
+	height: 52px;
+	margin-top: 8px;
+	border-radius: 6px;
+	background: #234e86;
+	font-family: 'Inter', sans-serif;
+	font-size: 15px;
+	letter-spacing: 1.5px;
+	text-transform: uppercase;
+}
+.pe-formulario:not(.pe-contacto) button[type="submit"]:hover {
+	filter: none;
+	background: #1a3d6b;
+}
+
+/* Celular. */
+@media (max-width: 600px) {
+	.pe-formulario:not(.pe-contacto) {
+		padding: 20px 16px;
+	}
+	.pe-pagina:has(.pe-formulario:not(.pe-contacto)) .pe-pagina__titulo {
+		font-size: 34px;
+		line-height: 42px;
+	}
+}
+
+/* ===== Solicitud de reserva: distribución en dos columnas y efecto al pasar el cursor ===== */
+
+/* Página más ancha y con menos espacio arriba. */
+.pe-pagina:has(.pe-formulario:not(.pe-contacto)) {
+	max-width: 1120px;
+	padding-top: 72px;
+}
+.pe-pagina:has(.pe-formulario:not(.pe-contacto)) .pe-pagina__encabezado {
+	margin-bottom: 32px;
+}
+
+/* Tarjeta: efecto de "levantarse" con sombra al pasar el cursor. */
+.pe-formulario:not(.pe-contacto) {
+	transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.pe-formulario:not(.pe-contacto):hover,
+.pe-formulario:not(.pe-contacto):focus-within {
+	transform: translateY(-4px);
+	box-shadow: 0 20px 40px rgba(15, 23, 42, 0.12);
+}
+
+/* Datos de la estancia: hotel a lo ancho; fechas en 2; adultos, niños y habitaciones en 3. */
+.pe-seccion--reserva .pe-seccion__campos {
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.pe-seccion--reserva .pe-seccion__campos > p {
+	grid-column: span 3;
+}
+.pe-seccion--reserva .pe-seccion__campos > p:first-child {
+	grid-column: 1 / -1;
+}
+.pe-seccion--reserva .pe-seccion__campos > p:has(#pe_f_adultos),
+.pe-seccion--reserva .pe-seccion__campos > p:has(#pe_f_ninos),
+.pe-seccion--reserva .pe-seccion__campos > p:has(#pe_f_habitaciones) {
+	grid-column: span 2;
+}
+
+/* Computadora: las dos secciones lado a lado; lo demás abajo a todo lo ancho. */
+@media (min-width: 901px) {
+	.pe-formulario:not(.pe-contacto) {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0 40px;
+		max-width: 1040px;
+		padding: 40px;
+	}
+	.pe-formulario:not(.pe-contacto) > .pe-seccion {
+		grid-column: auto;
+		margin: 0 0 24px;
+	}
+}
+
+/* Si alguien tiene activada la opción de reducir animaciones, no se mueve. */
+@media (prefers-reduced-motion: reduce) {
+	.pe-formulario:not(.pe-contacto) {
+		transition: none;
+	}
+	.pe-formulario:not(.pe-contacto):hover,
+	.pe-formulario:not(.pe-contacto):focus-within {
+		transform: none;
+	}
+}
+
+/* Celular: adultos, niños y habitaciones siguen en una fila; lo demás a todo lo ancho. */
+@media (max-width: 600px) {
+	.pe-seccion--reserva .pe-seccion__campos {
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+	}
+	.pe-seccion--reserva .pe-seccion__campos > p {
+		grid-column: 1 / -1;
+	}
+}
+
+/* ===== WIDGET DE RESERVA (diseño Figma de Carlos, reunión del 23 de noviembre) ===== */
+.pe-sr {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+	border: 0;
+}
+.pe-hero {
+	position: relative;
+}
+.pe-widget {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 80px;
+	z-index: 5;
+	height: 84px;
+	padding: 0 24px;
+	box-sizing: border-box;
+}
+.pe-widget__caja {
+	max-width: 1228px;
+	margin: 0 auto;
+}
+.pe-barra {
+	display: flex;
+	align-items: center;
+	height: 84px;
+	padding-right: 14px;
+	box-sizing: border-box;
+	background: #fff;
+	border-radius: 88px;
+	box-shadow: 0 12px 22px rgba(0, 0, 0, 0.05);
+	color: #003873;
+	font-family: 'Lato', sans-serif;
+	text-align: left;
+}
+.pe-barra__campo {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-width: 0;
+	height: 100%;
+	padding: 0 28px;
+	box-sizing: border-box;
+	border-left: 1px solid #c1c1c1;
+}
+.pe-barra__campo--hotel {
+	flex: 1 1 auto;
+	min-width: 160px;
+	padding-left: 40px;
+	border-left: 0;
+}
+.pe-barra__campo--fechas {
+	flex: 0 0 auto;
+}
+.pe-barra__campo--huespedes {
+	flex: 0 0 auto;
+}
+.pe-barra__campo--hotel select {
+	-webkit-appearance: none;
+	appearance: none;
+	width: 100%;
+	height: 100%;
+	padding: 0 32px 0 0;
+	border: 0;
+	background: transparent;
+	color: #003873;
+	font: 400 18px/36px 'Lato', sans-serif;
+	text-overflow: ellipsis;
+	cursor: pointer;
+}
+.pe-barra__flecha {
+	position: absolute;
+	top: 50%;
+	right: 28px;
+	width: 20px;
+	height: 20px;
+	color: #003873;
+	transform: translateY(-50%);
+	pointer-events: none;
+}
+.pe-barra__icono {
+	flex: none;
+	width: 22px;
+	height: 22px;
+	color: #003873;
+}
+.pe-barra__campo input[type="date"] {
+	flex: 0 1 auto;
+	width: 140px;
+	min-width: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: #003873;
+	font: 600 18px/30px 'Lato', sans-serif;
+	cursor: pointer;
+}
+.pe-barra__guion {
+	flex: none;
+	width: 10px;
+	border-top: 2px solid #003873;
+}
+.pe-barra__huespedes-boton {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	max-width: 100%;
+	height: 100%;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: #003873;
+	font: 600 18px/30px 'Lato', sans-serif;
+	white-space: nowrap;
+	cursor: pointer;
+}
+.pe-barra__huespedes-boton span {
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.pe-barra__enviar {
+	flex: none;
+	min-width: 194px;
+	height: 56px;
+	padding: 10px 25px;
+	border: 0;
+	border-radius: 30px;
+	background: #003873;
+	color: #fff;
+	font: 700 18px/20px 'Lato', sans-serif;
+	letter-spacing: 0.33px;
+	cursor: pointer;
+}
+.pe-barra__enviar:hover,
+.pe-barra__enviar:focus-visible {
+	background: #004387;
+}
+/* Panel de huéspedes */
+.pe-barra__panel {
+	position: absolute;
+	top: calc(100% + 8px);
+	left: 0;
+	z-index: 10;
+	width: 320px;
+	padding: 16px 20px;
+	box-sizing: border-box;
+	background: #fff;
+	border-radius: 16px;
+	box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+.pe-barra__panel[hidden] {
+	display: none;
+}
+.pe-barra__panel .pe-contador {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 10px 0;
+	border-bottom: 1px solid #eef1f5;
+}
+.pe-barra__panel .pe-contador__texto {
+	display: flex;
+	flex-direction: column;
+}
+.pe-barra__panel .pe-contador__nombre {
+	font-weight: 700;
+}
+.pe-barra__panel .pe-contador__nota {
+	font-size: 13px;
+	color: #5b6b80;
+}
+.pe-barra__panel .pe-contador__controles {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+.pe-barra__panel .pe-contador__controles button {
+	width: 34px;
+	height: 34px;
+	padding: 0;
+	border: 1px solid #003873;
+	border-radius: 50%;
+	background: #fff;
+	color: #003873;
+	font-size: 18px;
+	line-height: 1;
+	cursor: pointer;
+}
+.pe-barra__panel .pe-contador__controles button:disabled {
+	opacity: 0.35;
+	cursor: default;
+}
+.pe-barra__panel .pe-contador__controles output {
+	min-width: 20px;
+	text-align: center;
+	font-weight: 700;
+}
+.pe-barra__panel .pe-ventana__confirmar {
+	width: 100%;
+	height: 44px;
+	margin-top: 14px;
+	border: 0;
+	border-radius: 30px;
+	background: #003873;
+	color: #fff;
+	font: 700 16px 'Lato', sans-serif;
+	cursor: pointer;
+}
+/* Pantallas medianas: un poco más compacto para que quepa todo */
+@media (min-width: 901px) and (max-width: 1240px) {
+	.pe-barra__campo {
+		padding: 0 16px;
+		gap: 8px;
+	}
+	.pe-barra__campo--hotel {
+		min-width: 120px;
+		padding-left: 28px;
+	}
+	.pe-barra__flecha {
+		right: 16px;
+	}
+	.pe-barra__campo--hotel select,
+	.pe-barra__campo input[type="date"],
+	.pe-barra__huespedes-boton,
+	.pe-barra__enviar {
+		font-size: 16px;
+	}
+	.pe-barra__campo input[type="date"] {
+		width: 124px;
+	}
+	.pe-barra__enviar {
+		min-width: 0;
+	}
+}
+/* Pegado arriba al bajar con el scroll (solo en computadora) */
+@media (min-width: 901px) {
+	.pe-hero {
+		padding-bottom: 180px;
+	}
+	.pe-widget--fijo .pe-widget__caja {
+		position: fixed;
+		top: var(--pe-widget-top, 12px);
+		left: 24px;
+		right: 24px;
+		z-index: 999;
+	}
+	.pe-widget--fijo .pe-barra {
+		box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+	}
+}
+/* Celular y tableta: tarjeta vertical [PROPUESTA, no hay diseño todavía] */
+@media (max-width: 900px) {
+	.pe-widget {
+		position: static;
+		height: auto;
+		margin-top: 32px;
+		padding: 0 16px;
+		width: 100%;
+	}
+	.pe-barra {
+		flex-direction: column;
+		align-items: stretch;
+		height: auto;
+		padding: 8px 16px 16px;
+		border-radius: 24px;
+	}
+	.pe-barra__campo,
+	.pe-barra__campo--hotel {
+		flex: none;
+		height: 56px;
+		padding: 0 4px;
+		border-left: 0;
+		border-top: 1px solid #c1c1c1;
+	}
+	.pe-barra__campo--hotel {
+		border-top: 0;
+	}
+	.pe-barra__flecha {
+		right: 4px;
+	}
+	.pe-barra__panel {
+		right: 0;
+		width: auto;
+	}
+	.pe-barra__enviar {
+		width: 100%;
+		margin-top: 12px;
+	}
+}
+/* Campo activo: fondo suave dentro de la barra, sin remarcado */
+.pe-barra select:focus,
+.pe-barra input:focus,
+.pe-barra__huespedes-boton:focus {
+	outline: none;
+}
+.pe-barra__campo:focus-within {
+	background: #f2f5f9;
+}
+.pe-barra__campo--hotel:focus-within {
+	border-radius: 88px 0 0 88px;
+}
+@media (max-width: 900px) {
+	.pe-barra__campo--hotel:focus-within {
+		border-radius: 16px 16px 0 0;
+	}
 }

@@ -68,7 +68,6 @@ $pe_img_dir = get_template_directory_uri() . '/assets/img/';
 			<?php if ( '' !== $pe_subtitulo ) : ?>
 				<p class="pe-hero__subtitulo"><?php echo esc_html( $pe_subtitulo ); ?></p>
 			<?php endif; ?>
-			<a class="pe-hero__boton" href="<?php echo esc_url( $pe_boton_url ); ?>"><?php echo esc_html( $pe_boton_texto ); ?></a>
 		</div>
 
 		<?php // Abre la ventana "Agencia certificada" (contenido editable en Ajustes > PlayaEscapes). ?>
@@ -76,6 +75,9 @@ $pe_img_dir = get_template_directory_uri() . '/assets/img/';
 			<span><?php echo esc_html( $pe_cert_texto ); ?></span>
 			<img src="<?php echo esc_url( $pe_img_dir . 'logo-sandos-blanco.png' ); ?>" alt="Sandos Hotels &amp; Resorts" width="100" height="28">
 		</button>
+
+		<?php // Widget de reserva (diseño Figma, reunión del 23 de noviembre). ?>
+		<?php if ( function_exists( 'pe_widget_reserva' ) ) { pe_widget_reserva(); } ?>
 	</section>
 
 	<section class="pe-sellos" aria-label="<?php echo esc_attr( pe_tema_t( 'Especialistas en Sandos Hotels & Resorts' ) ); ?>">
