@@ -1,7 +1,7 @@
 /*
 Theme Name: PlayaEscapes
 Description: Tema de PlayaEscapes. La funcionalidad vive en el plugin PlayaEscapes Core.
-Version: 0.33.0
+Version: 0.34.0
 Text Domain: playaescapes-theme
 */
 
@@ -3889,6 +3889,24 @@ html {
 }
 /* Celular y tableta: tarjeta vertical [PROPUESTA, no hay diseño todavía] */
 @media (max-width: 900px) {
+	.pe-hero {
+		flex-direction: column;
+	}
+	.pe-hero__contenido {
+		width: 100%;
+	}
+	.pe-barra__campo--fechas .pe-barra__icono {
+		display: none;
+	}
+	.pe-barra__campo input[type="date"] {
+		flex: 1 1 0;
+		width: auto;
+		font-size: 16px;
+	}
+	.pe-barra__huespedes-boton,
+	.pe-barra__campo--hotel select {
+		font-size: 16px;
+	}
 	.pe-widget {
 		position: static;
 		height: auto;
