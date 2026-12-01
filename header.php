@@ -48,20 +48,33 @@
 
 		<div class="pe-header__acciones">
 			<?php
-			// Selector de idioma PROVISIONAL (diseño por confirmar con Marketing).
+			// Selector de idioma (diseño de Figma de Marketing, 1 de diciembre).
 			if ( function_exists( 'pll_the_languages' ) ) :
 				$pe_idiomas = pll_the_languages( array( 'raw' => 1 ) );
 				if ( ! empty( $pe_idiomas ) && count( $pe_idiomas ) > 1 ) :
 					?>
-					<nav class="pe-idiomas" aria-label="Idioma / Language">
-						<?php foreach ( $pe_idiomas as $pe_idioma ) : ?>
-							<?php if ( ! empty( $pe_idioma['current_lang'] ) ) : ?>
-								<span class="pe-idiomas__actual" aria-current="true"><?php echo esc_html( strtoupper( $pe_idioma['slug'] ) ); ?></span>
-							<?php else : ?>
-								<a class="pe-idiomas__enlace" href="<?php echo esc_url( $pe_idioma['url'] ); ?>" hreflang="<?php echo esc_attr( $pe_idioma['slug'] ); ?>" lang="<?php echo esc_attr( $pe_idioma['slug'] ); ?>" title="<?php echo esc_attr( $pe_idioma['name'] ); ?>"><?php echo esc_html( strtoupper( $pe_idioma['slug'] ) ); ?></a>
-							<?php endif; ?>
-						<?php endforeach; ?>
-					</nav>
+					<?php
+					$pe_idioma_actual = '';
+					foreach ( $pe_idiomas as $pe_idioma ) {
+						if ( ! empty( $pe_idioma['current_lang'] ) ) {
+							$pe_idioma_actual = $pe_idioma['name'];
+						}
+					}
+					?>
+					<div class="pe-idiomas" data-pe-idiomas>
+						<button type="button" class="pe-idiomas__boton" aria-expanded="false" aria-controls="pe-idiomas-lista" aria-label="<?php echo esc_attr( 'Idioma / Language: ' . $pe_idioma_actual ); ?>">
+							<svg class="pe-idiomas__globo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.95a15.7 15.7 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.9 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14a8.2 8.2 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.99 7.99 0 0 1 5.08 16zm2.95-8H5.08a7.99 7.99 0 0 1 4.33-3.56A15.7 15.7 0 0 0 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66a14.7 14.7 0 0 1 0-4h4.68a14.7 14.7 0 0 1 0 4zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14a16.5 16.5 0 0 0 0-4h3.38a8.2 8.2 0 0 1 0 4h-3.38z" fill="currentColor"/></svg>
+							<span><?php echo esc_html( $pe_idioma_actual ); ?></span>
+							<svg class="pe-idiomas__flecha" viewBox="0 0 17 17" aria-hidden="true" focusable="false"><path d="M2 6l6.5 6.5L15 6" fill="none" stroke="currentColor" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/></svg>
+						</button>
+						<ul class="pe-idiomas__lista" id="pe-idiomas-lista" hidden>
+							<?php foreach ( $pe_idiomas as $pe_idioma ) : ?>
+								<li>
+									<a class="pe-idiomas__opcion" href="<?php echo esc_url( $pe_idioma['url'] ); ?>" hreflang="<?php echo esc_attr( $pe_idioma['slug'] ); ?>" lang="<?php echo esc_attr( $pe_idioma['slug'] ); ?>"<?php echo ! empty( $pe_idioma['current_lang'] ) ? ' aria-current="true"' : ''; ?>><?php echo esc_html( $pe_idioma['name'] ); ?></a>
+								</li>
+							<?php endforeach; ?>
+						</ul>
+					</div>
 					<?php
 				endif;
 			endif;

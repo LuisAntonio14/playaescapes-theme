@@ -46,3 +46,42 @@
 		}
 	});
 })();
+
+
+/**
+ * Selector de idioma: abre y cierra la lista.
+ * Se cierra al hacer clic fuera, con Esc o al salir con el tabulador.
+ */
+(function () {
+	var selector = document.querySelector('[data-pe-idiomas]');
+	if (!selector) {
+		return;
+	}
+	var boton = selector.querySelector('.pe-idiomas__boton');
+	var lista = selector.querySelector('.pe-idiomas__lista');
+
+	function abrir(si) {
+		boton.setAttribute('aria-expanded', si ? 'true' : 'false');
+		lista.hidden = !si;
+	}
+
+	boton.addEventListener('click', function () {
+		abrir(lista.hidden);
+	});
+	document.addEventListener('click', function (e) {
+		if (!selector.contains(e.target)) {
+			abrir(false);
+		}
+	});
+	document.addEventListener('keydown', function (e) {
+		if (e.key === 'Escape' && !lista.hidden) {
+			abrir(false);
+			boton.focus();
+		}
+	});
+	selector.addEventListener('focusout', function (e) {
+		if (!selector.contains(e.relatedTarget)) {
+			abrir(false);
+		}
+	});
+})();

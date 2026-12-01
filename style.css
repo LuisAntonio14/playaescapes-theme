@@ -1,7 +1,7 @@
 /*
 Theme Name: PlayaEscapes
 Description: Tema de PlayaEscapes. La funcionalidad vive en el plugin PlayaEscapes Core.
-Version: 0.37.0
+Version: 0.38.0
 Text Domain: playaescapes-theme
 */
 
@@ -855,33 +855,69 @@ button.pe-boton {
 	}
 }
 
-/* ===== Selector de idioma (PROVISIONAL, diseño por confirmar) ===== */
+/* ===== Selector de idioma (diseño de Figma de Marketing) ===== */
 .pe-idiomas {
+	position: relative;
+	color: #003873;
+	font-family: 'Lato', sans-serif;
+}
+.pe-idiomas__boton {
 	display: flex;
 	align-items: center;
-	gap: 6px;
-	font-family: 'Inter', sans-serif;
-	font-size: 14px;
-	font-weight: 600;
-}
-.pe-idiomas > * + *::before {
-	content: "|";
-	margin-right: 6px;
-	font-weight: 400;
-	opacity: 0.4;
-}
-.pe-idiomas__actual {
+	gap: 12px;
+	padding: 6px 0;
+	border: 0;
+	background: none;
 	color: inherit;
+	font: 600 18px/20px 'Lato', sans-serif;
+	letter-spacing: 0.33px;
+	cursor: pointer;
 }
-.pe-idiomas__enlace {
-	color: inherit;
-	opacity: 0.55;
+.pe-idiomas__globo {
+	width: 20px;
+	height: 20px;
+}
+.pe-idiomas__flecha {
+	width: 17px;
+	height: 17px;
+	margin-left: 4px;
+	transition: transform 0.2s;
+}
+.pe-idiomas__boton[aria-expanded="true"] .pe-idiomas__flecha {
+	transform: rotate(180deg);
+}
+.pe-idiomas__lista {
+	position: absolute;
+	top: calc(100% + 8px);
+	right: 0;
+	z-index: 1000;
+	min-width: 145px;
+	margin: 0;
+	padding: 9px;
+	box-sizing: border-box;
+	list-style: none;
+	background: #fff;
+	border-radius: 16px;
+	box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+}
+.pe-idiomas__lista[hidden] {
+	display: none;
+}
+.pe-idiomas__opcion {
+	display: flex;
+	align-items: center;
+	height: 42px;
+	padding: 0 12px;
+	border-radius: 12px;
+	color: #003873;
+	font: 600 16px/20px 'Lato', sans-serif;
+	letter-spacing: 0.33px;
 	text-decoration: none;
 }
-.pe-idiomas__enlace:hover,
-.pe-idiomas__enlace:focus-visible {
-	opacity: 1;
-	text-decoration: underline;
+.pe-idiomas__opcion[aria-current="true"],
+.pe-idiomas__opcion:hover,
+.pe-idiomas__opcion:focus-visible {
+	background: #f4f6f8;
 }
 /* ===== Asterisco en campos obligatorios (formulario de reserva) ===== */
 .pe-formulario:not(.pe-contacto) p:has(> [required]) > label::after {
