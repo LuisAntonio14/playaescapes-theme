@@ -318,8 +318,10 @@ $pe_img_dir = get_template_directory_uri() . '/assets/img/';
 		</section>
 	<?php endif; ?>
 
-	<?php // ===== Cómo funciona (3 pasos). Título de la sección POR CONFIRMAR con Marketing. ===== ?>
+	<?php // ===== Cómo funciona (3 pasos). El diseño repite el título de Nuestros hoteles (POR CONFIRMAR con Neri). ===== ?>
 	<section class="pe-pasos">
+		<p class="pe-seccion-etiqueta"><?php echo esc_html( pe_tema_t( 'Nuestros hoteles' ) ); ?></p>
+		<h2 class="pe-seccion-titulo"><?php echo pe_inicio_formato( pe_tema_t( '*Cuatro resorts.* Un solo especialista.' ) ); ?></h2>
 		<ol class="pe-pasos__lista">
 			<?php
 			$pe_pasos = array(
@@ -337,6 +339,78 @@ $pe_img_dir = get_template_directory_uri() . '/assets/img/';
 			<?php endforeach; ?>
 		</ol>
 	</section>
+
+	<?php
+	// ===== Testimonios (Reseñas del administrador, en el idioma actual) =====
+	$pe_resenas = function_exists( 'pe_resenas_inicio' ) ? pe_resenas_inicio() : array();
+	if ( $pe_resenas ) :
+		// Foto de fondo opcional: assets/img/fondo-testimonios.jpg (si no existe, queda el azul).
+		$pe_r_archivo = get_template_directory() . '/assets/img/fondo-testimonios.jpg';
+		// El número de versión cambia cada vez que se sube la imagen, para que no se quede la copia vieja en caché.
+		$pe_r_fondo = file_exists( $pe_r_archivo ) ? $pe_img_dir . 'fondo-testimonios.jpg?v=' . filemtime( $pe_r_archivo ) : '';
+		$pe_r_estrella = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>';
+		?>
+		<section class="pe-resenas" id="testimonios"<?php echo '' !== $pe_r_fondo ? ' style="--pe-resenas-fondo:url(\'' . esc_url( $pe_r_fondo ) . '\');"' : ''; ?>>
+			<p class="pe-seccion-etiqueta"><?php echo esc_html( pe_tema_t( 'Testimonios' ) ); ?></p>
+			<h2 class="pe-seccion-titulo"><?php echo pe_inicio_formato( pe_tema_t( 'Lo que dicen quienes *ya viajaron*' ) ); ?></h2>
+
+			<div class="pe-resenas__carrusel">
+				<ul class="pe-resenas__pista">
+					<?php foreach ( $pe_resenas as $pe_r ) : ?>
+						<li class="pe-resena">
+							<div>
+								<p class="pe-resena__estrellas">
+									<?php for ( $pe_e = 1; $pe_e <= 5; $pe_e++ ) : ?>
+										<span class="<?php echo $pe_e <= $pe_r['estrellas'] ? 'pe-resena__estrella' : 'pe-resena__estrella pe-resena__estrella--vacia'; ?>"><?php echo $pe_r_estrella; // SVG fijo. ?></span>
+									<?php endfor; ?>
+									<span class="screen-reader-text"><?php echo esc_html( $pe_r['estrellas'] . ' ' . pe_tema_t( 'de 5 estrellas' ) ); ?></span>
+								</p>
+								<blockquote class="pe-resena__texto"><p>&ldquo;<?php echo esc_html( $pe_r['texto'] ); ?>&rdquo;</p></blockquote>
+							</div>
+							<p class="pe-resena__autor">
+								<strong><?php echo esc_html( $pe_r['nombre'] ); ?></strong>
+								<?php if ( '' !== $pe_r['detalle'] ) : ?>
+									<span><?php echo esc_html( $pe_r['detalle'] ); ?></span>
+								<?php endif; ?>
+							</p>
+						</li>
+					<?php endforeach; ?>
+				</ul>
+
+				<?php if ( count( $pe_resenas ) > 1 ) : ?>
+					<button type="button" class="pe-resenas__flecha pe-resenas__flecha--anterior" data-pe-r-paso="-1" aria-label="<?php echo esc_attr( pe_tema_t( 'Reseñas anteriores' ) ); ?>" hidden>&lsaquo;</button>
+					<button type="button" class="pe-resenas__flecha pe-resenas__flecha--siguiente" data-pe-r-paso="1" aria-label="<?php echo esc_attr( pe_tema_t( 'Siguientes reseñas' ) ); ?>" hidden>&rsaquo;</button>
+					<script>
+					(function () {
+						var seccion = document.getElementById('testimonios');
+						var pista = seccion.querySelector('.pe-resenas__pista');
+						var flechas = seccion.querySelectorAll('[data-pe-r-paso]');
+						// Las flechas solo aparecen si hay más reseñas de las que caben.
+						function revisar() {
+							var sobran = pista.scrollWidth > pista.clientWidth + 5;
+							flechas.forEach(function (f) { f.hidden = !sobran; });
+						}
+						flechas.forEach(function (boton) {
+							boton.addEventListener('click', function () {
+								var paso = +boton.getAttribute('data-pe-r-paso');
+								var maximo = pista.scrollWidth - pista.clientWidth;
+								if (paso > 0 && pista.scrollLeft >= maximo - 5) {
+									pista.scrollTo({ left: 0, behavior: 'smooth' });
+								} else if (paso < 0 && pista.scrollLeft <= 5) {
+									pista.scrollTo({ left: maximo, behavior: 'smooth' });
+								} else {
+									pista.scrollBy({ left: paso * pista.clientWidth, behavior: 'smooth' });
+								}
+							});
+						});
+						revisar();
+						window.addEventListener('resize', revisar);
+					})();
+					</script>
+				<?php endif; ?>
+			</div>
+		</section>
+	<?php endif; ?>
 
 	<?php
 	// ===== Contacto =====

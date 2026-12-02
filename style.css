@@ -1,7 +1,7 @@
 /*
 Theme Name: PlayaEscapes
 Description: Tema de PlayaEscapes. La funcionalidad vive en el plugin PlayaEscapes Core.
-Version: 0.38.0
+Version: 0.40.2
 Text Domain: playaescapes-theme
 */
 
@@ -3888,5 +3888,163 @@ html {
 	}
 	.pe-fh__flecha--siguiente {
 		right: 16px;
+	}
+}
+
+
+/* ===== INICIO: título de los pasos y TESTIMONIOS (Reseñas) ===== */
+.pe-pasos .pe-seccion-titulo {
+	margin-bottom: 80px;
+}
+.pe-resenas {
+	position: relative;
+	padding: 110px 68px;
+	overflow: hidden;
+	background: #003873;
+	color: #fff;
+}
+/* Foto de fondo opcional con el azul encima, como en el diseño */
+.pe-resenas::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(rgba(0, 36, 74, 0.8), rgba(0, 36, 74, 0.8)), var(--pe-resenas-fondo, none) center / cover no-repeat;}
+.pe-resenas > * {
+	position: relative;
+}
+.pe-resenas .pe-seccion-etiqueta,
+.pe-resenas .pe-seccion-titulo {
+	color: #fff;
+}
+.pe-resenas__carrusel {
+	max-width: 1784px;
+	margin: 120px auto 0;
+}
+.pe-resenas__pista {
+	display: flex;
+	gap: 40px;
+	margin: 0;
+	padding: 0;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+	list-style: none;
+}
+.pe-resenas__pista::-webkit-scrollbar {
+	display: none;
+}
+.pe-resena {
+	display: flex;
+	flex: 0 0 calc((100% - 80px) / 3);
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 44px;
+	box-sizing: border-box;
+	min-height: 288px;
+	padding: 40px 36px;
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	border-radius: 10px;
+	background: rgba(255, 255, 255, 0.05);
+	box-shadow: inset 0 1px 0 1px rgba(255, 255, 255, 0.08), 0 24px 60px rgba(0, 0, 0, 0.3);
+	backdrop-filter: blur(12px);
+	scroll-snap-align: start;
+}
+.pe-resena__estrellas {
+	display: flex;
+	gap: 4px;
+	margin: 0 0 16px;
+	color: #f59e0b;
+}
+.pe-resena__estrella--vacia {
+	color: rgba(255, 255, 255, 0.25);
+}
+.pe-resena__estrella svg {
+	display: block;
+}
+.pe-resena__texto {
+	margin: 0;
+}
+.pe-resena__texto p {
+	margin: 0;
+	color: rgba(255, 255, 255, 0.75);
+	font: italic 400 18px/28px 'Lato', sans-serif;
+}
+.pe-resena__autor {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	margin: 0;
+}
+.pe-resena__autor strong {
+	font: 600 16px/20px 'Lato', sans-serif;
+}
+.pe-resena__autor span {
+	color: rgba(255, 255, 255, 0.7);
+	font: 400 14px/16px 'Inter', sans-serif;
+}
+.pe-resenas__flecha {
+	position: absolute;
+	top: calc(50% + 60px);
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: #fff;
+	color: #003873;
+	font-size: 30px;
+	line-height: 40px;
+	transform: translateY(-50%);
+	cursor: pointer;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+.pe-resenas__flecha[hidden] {
+	display: none;
+}
+.pe-resenas__flecha--anterior {
+	left: 12px;
+}
+.pe-resenas__flecha--siguiente {
+	right: 12px;
+}
+.pe-resenas__flecha:hover,
+.pe-resenas__flecha:focus-visible {
+	background: #eaf0f8;
+}
+@media (max-width: 1240px) {
+	.pe-resena {
+		flex-basis: calc((100% - 40px) / 2);
+	}
+}
+/* Celular [PROPUESTA: no hay diseño todavía] */
+@media (max-width: 900px) {
+	.pe-pasos .pe-seccion-titulo {
+		margin-bottom: 40px;
+	}
+	.pe-resenas {
+		padding: 64px 16px 96px;
+	}
+	.pe-resenas__carrusel {
+		position: relative;
+		margin-top: 40px;
+	}
+	.pe-resenas__pista {
+		gap: 16px;
+	}
+	.pe-resena {
+		flex-basis: 100%;
+		min-height: 0;
+		padding: 28px 24px;
+	}
+	.pe-resenas__flecha {
+		top: auto;
+		bottom: -64px;
+		transform: none;
+	}
+	.pe-resenas__flecha--anterior {
+		left: calc(50% - 52px);
+	}
+	.pe-resenas__flecha--siguiente {
+		right: calc(50% - 52px);
 	}
 }
